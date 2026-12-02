@@ -546,6 +546,22 @@
     "description": "Dimanche 21 février 2027 à Joucas (départs à partir de 9h30). Épreuves nature de 20 km (750m D+), 14 km (550m D+), 7 km (250m D+), marche 5 km et courses enfants face aux falaises ocre du Luberon."
   },
   {
+    "id": 106,
+    "date": "2027-02-21",
+    "name": "Trail AOC Châteauneuf-du-Pape",
+    "city": "Châteauneuf-du-Pape",
+    "distances": "14 km (275D+), Rando",
+    "type": "Trail",
+    "image_url": "/images/poster-trail-aoc-chateauneuf-du-pape-2027.jpg",
+    "link": "https://chrono-trace.fr/inscriptions/",
+    "registration_platform": "Chrono-Trace",
+    "registration_link": "https://chrono-trace.fr/inscriptions/",
+    "instagram": "https://www.instagram.com/trail.aoc.chateauneuf.du.pape/",
+    "slug": "trail-aoc-chateauneuf-du-pape",
+    "updated_at": "2026-12-02",
+    "description": "Première édition du Trail AOC Châteauneuf-du-Pape le dimanche 21 février 2027 !\n\nAu programme : un parcours Trail & Rando de 14 km pour 275 m de dénivelé positif au cœur des vignes, pour découvrir le magnifique terroir de Châteauneuf-du-Pape.\n\n🎟️ Ouverture des inscriptions le 4 décembre 2026 sur Chrono-Trace.\n💛 Événement solidaire : bénéfices reversés à l'école de Châteauneuf-du-Pape."
+  },
+  {
     "id": 82,
     "date": "2027-03-06",
     "name": "La Nordique Vauclusienne",
