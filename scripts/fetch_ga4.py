@@ -68,6 +68,39 @@ def get_analytics_summary(days=30):
     except Exception:
         realtime_users = 'N/A'
 
+    # 5. Outbound clicks on /race/ pages
+    outbound_res = service.properties().runReport(
+        property=property_name,
+        body={
+            'dateRanges': [{'startDate': f'{days}daysAgo', 'endDate': 'today'}],
+            'dimensions': [{'name': 'pagePath'}, {'name': 'linkUrl'}],
+            'dimensionFilter': {
+                'andGroup': {
+                    'expressions': [
+                        {'filter': {'fieldName': 'eventName', 'stringFilter': {'value': 'click'}}},
+                        {'filter': {'fieldName': 'pagePath', 'stringFilter': {'matchType': 'CONTAINS', 'value': '/race/'}}}
+                    ]
+                }
+            },
+            'metrics': [{'name': 'eventCount'}],
+            'limit': 30
+        }
+    ).execute()
+
+    # 6. Dedicated registration button clicks (click_inscription_course)
+    reg_res = service.properties().runReport(
+        property=property_name,
+        body={
+            'dateRanges': [{'startDate': f'{days}daysAgo', 'endDate': 'today'}],
+            'dimensions': [{'name': 'pagePath'}],
+            'dimensionFilter': {
+                'filter': {'fieldName': 'eventName', 'stringFilter': {'value': 'click_inscription_course'}}
+            },
+            'metrics': [{'name': 'eventCount'}],
+            'limit': 30
+        }
+    ).execute()
+
     return {
         'period': f'Derniers {days} jours',
         'realtime_active_users_30min': realtime_users,
@@ -87,6 +120,21 @@ def get_analytics_summary(days=30):
                 'users': row['metricValues'][1]['value']
             }
             for row in sources_res.get('rows', [])
+        ],
+        'race_registration_clicks': [
+            {
+                'page': row['dimensionValues'][0]['value'],
+                'clicks': row['metricValues'][0]['value']
+            }
+            for row in reg_res.get('rows', [])
+        ],
+        'race_outbound_clicks': [
+            {
+                'page': row['dimensionValues'][0]['value'],
+                'link_url': row['dimensionValues'][1]['value'],
+                'clicks': row['metricValues'][0]['value']
+            }
+            for row in outbound_res.get('rows', [])
         ]
     }
 

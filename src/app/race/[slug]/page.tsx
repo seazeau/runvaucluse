@@ -11,6 +11,7 @@ import TerroirsMarathonDossier from '@/components/TerroirsMarathonDossier';
 import NutripurePartnerCard from '@/components/NutripurePartnerCard';
 import BlackFridayTop4Banner from '@/components/BlackFridayTop4Banner';
 import ShoeFinder from '@/components/ShoeFinder';
+import TrackedRegistrationLink from '@/components/TrackedRegistrationLink';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -377,13 +378,25 @@ export default async function RaceDetailPage({ params }: { params: Promise<{ slu
                   </div>
                 ) : isUpcoming ? (
                   race.registration_link ? (
-                    <a href={race.registration_link} target="_blank" rel="noopener noreferrer" className={styles.primaryBtn}>
+                    <TrackedRegistrationLink
+                      href={race.registration_link}
+                      className={styles.primaryBtn}
+                      raceSlug={race.slug}
+                      raceName={race.name}
+                      platform={race.registration_platform}
+                    >
                       {race.registration_platform ? `S'INSCRIRE SUR ${race.registration_platform.toUpperCase()}` : "S'INSCRIRE"}
-                    </a>
+                    </TrackedRegistrationLink>
                   ) : race.link ? (
-                    <a href={race.link} target="_blank" rel="noopener noreferrer" className={styles.primaryBtn}>
-                      S'INSCRIRE
-                    </a>
+                    <TrackedRegistrationLink
+                      href={race.link}
+                      className={styles.primaryBtn}
+                      raceSlug={race.slug}
+                      raceName={race.name}
+                      platform={race.registration_platform}
+                    >
+                      S&apos;INSCRIRE
+                    </TrackedRegistrationLink>
                   ) : (
                     <div className={styles.pendingMsg}>Les inscriptions ne sont pas encore ouvertes.</div>
                   )
