@@ -850,6 +850,21 @@
     "description": "Course et marche solidaire à Cavaillon au profit de la lutte contre le cancer du sein. Deux parcours conviviaux de 12 km et 7 km ouverts aux coureurs et marcheurs sur la colline Saint-Jacques."
   },
   {
+    "id": 107,
+    "date": "2027-04-17",
+    "name": "La Luberun",
+    "city": "La Bastide-des-Jourdans",
+    "distances": "30 km (1000D+), 15 km (500D+), 10 km (300D+)",
+    "type": "Trail",
+    "contact": "Antoine Simon / Run Experience (06 03 71 34 68 / contact@runexperience.org)",
+    "link": "https://luberun.runexperience.org/",
+    "website": "https://luberun.runexperience.org/",
+    "registration_platform": "Sports'n Connect",
+    "slug": "la-luberun-la-bastide-des-jourdans",
+    "updated_at": "2026-12-10",
+    "description": "2ème édition de La Luberun le samedi 17 avril 2027 à La Bastide-des-Jourdans (Sud-Luberon, Vaucluse), organisée par l'association Run Experience (affiliée FFA).\n\nLa Luberun est un trail 100 % nature qui traverse le Parc naturel régional du Luberon. C'est aussi une course conviviale et solidaire : dossards suspendus, village d'artisans et de producteurs locaux, et repas d'arrivée pour tous (environ 650 coureurs et 80 bénévoles lors de la 1ère édition en 2026).\n\n🏃 3 parcours au programme :\n· 30 km (1 000 m D+)\n· 15 km (500 m D+)\n· 10 km (300 m D+)\n\n🎟️ Ouverture des inscriptions le mardi 15 décembre à 19h sur Sports'n Connect, avec les 50 premiers dossards de chaque course à 1 € du kilomètre."
+  },
+  {
     "id": 23,
     "date": "2027-04-23",
     "name": "Grand Raid Ventoux par UTMB",
