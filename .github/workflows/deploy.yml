@@ -62,8 +62,32 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          scp -P $TARGET_PORT -i ~/.ssh/id_rsa -o StrictHostKeyChecking=accept-new out.tar.gz $TARGET_USER@$TARGET_HOST:domains/runvaucluse.fr/public_html/
-          ssh -p $TARGET_PORT -i ~/.ssh/id_rsa -o StrictHostKeyChecking=accept-new $TARGET_USER@$TARGET_HOST "cd domains/runvaucluse.fr/public_html && tar -xzf out.tar.gz && rm out.tar.gz"
+          SSH_OPTS="-i ~/.ssh/id_rsa -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4"
+
+          for attempt in 1 2 3; do
+            echo "📤 Upload out.tar.gz (tentative $attempt/3)..."
+            if scp -P $TARGET_PORT $SSH_OPTS out.tar.gz $TARGET_USER@$TARGET_HOST:domains/runvaucluse.fr/public_html/; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "❌ Échec de l'upload SCP après 3 tentatives."
+              exit 1
+            fi
+            sleep 10
+          done
+
+          for attempt in 1 2 3; do
+            echo "📦 Extraction sur Hostinger (tentative $attempt/3)..."
+            if ssh -p $TARGET_PORT $SSH_OPTS $TARGET_USER@$TARGET_HOST "cd domains/runvaucluse.fr/public_html && tar -xzf out.tar.gz && rm -f out.tar.gz"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "❌ Échec de l'extraction SSH après 3 tentatives."
+              exit 1
+            fi
+            sleep 10
+          done
+
           echo "✅ Déploiement réussi sur Hostinger !"
 
 
