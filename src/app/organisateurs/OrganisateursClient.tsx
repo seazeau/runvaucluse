@@ -41,8 +41,11 @@ export default function OrganisateursClient() {
     pack: 'pack-visibilite',
     dateCourse: '',
     message: '',
+    _honey: '',
   });
+  const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleSelectPack = (packKey: string) => {
     setFormData((prev) => ({ ...prev, pack: packKey }));
@@ -58,35 +61,94 @@ export default function OrganisateursClient() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSending(true);
+    setErrorMsg(null);
+    setSubmitted(false);
 
     const packLabels: Record<string, string> = {
       'pack-gratuit': 'Pack 1 : Référencement Gratuit (0 €)',
       'pack-visibilite': 'Pack 2 : Boost Inscriptions & Course Vedette (149 €)',
-      'pack-premium-reel': 'Pack Premium : Visibilité + Reel 3D Parcours (290 €)',
       'pack-site': 'Pack 3 : Création de Site Internet Dédié (490 € + 190 €/an)',
       'partenaire-local': 'Partenaire Officiel Calendrier 84 (dès 250 €/mois)',
       'bilan-ga4': 'Demande de bilan GA4 gratuit de ma course',
     };
 
     const chosenPack = packLabels[formData.pack] || formData.pack;
-    const subject = encodeURIComponent(
-      `[Espace Organisateur] ${formData.courseNom || 'Demande'} — ${chosenPack}`
-    );
-    const body = encodeURIComponent(
-      `DEMANDE ESPACE ORGANISATEUR - RUNVAUCLUSE\n\n` +
-        `Course / Entreprise : ${formData.courseNom}\n` +
-        `Date prévue de l'épreuve : ${formData.dateCourse || 'Non précisée'}\n` +
-        `Formule souhaitée : ${chosenPack}\n` +
-        `Contact : ${formData.organisateurNom}\n` +
-        `Email : ${formData.email}\n` +
-        `Téléphone : ${formData.telephone || 'Non renseigné'}\n\n` +
-        `Message :\n${formData.message}`
-    );
 
-    window.location.href = `mailto:contact@runvaucluse.fr?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    const payload = {
+      ...formData,
+      packLabel: chosenPack,
+    };
+
+    try {
+      // 1. Primary: native Hostinger PHP mail endpoint
+      let sent = false;
+      try {
+        const res = await fetch('/api/send-organisateur.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json?.ok) sent = true;
+        }
+      } catch {
+        // Fallback below
+      }
+
+      // 2. Fallback: FormSubmit AJAX direct delivery
+      if (!sent) {
+        const fsRes = await fetch('https://formsubmit.co/ajax/contact@runvaucluse.fr', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `[Espace Organisateur] ${formData.courseNom} — ${chosenPack}`,
+            _replyto: formData.email,
+            _honey: formData._honey,
+            Formule: chosenPack,
+            Course: formData.courseNom,
+            Date: formData.dateCourse || 'Non précisée',
+            Contact: formData.organisateurNom,
+            Email: formData.email,
+            Telephone: formData.telephone || 'Non renseigné',
+            Message: formData.message,
+          }),
+        });
+        if (fsRes.ok) {
+          sent = true;
+        }
+      }
+
+      if (sent) {
+        setSubmitted(true);
+        setFormData({
+          courseNom: '',
+          organisateurNom: '',
+          email: '',
+          telephone: '',
+          pack: formData.pack,
+          dateCourse: '',
+          message: '',
+          _honey: '',
+        });
+      } else {
+        setErrorMsg(
+          "L'envoi automatique a rencontré un souci. Vous pouvez nous écrire directement à contact@runvaucluse.fr."
+        );
+      }
+    } catch {
+      setErrorMsg(
+        "L'envoi automatique a rencontré un souci. Vous pouvez nous écrire directement à contact@runvaucluse.fr."
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -284,8 +346,7 @@ export default function OrganisateursClient() {
                   <li className={styles.featureItem}>
                     <Check size={18} className={styles.featureIcon} />
                     <span>
-                      Option <strong>Pack Premium + Reel 3D du parcours GPX</strong> disponible à{' '}
-                      <strong>290 €</strong>
+                      Mise en avant sur nos pages piliers Trail / Route et fiches courses du mois
                     </span>
                   </li>
                 </ul>
@@ -484,6 +545,17 @@ export default function OrganisateursClient() {
 
             {/* FORM */}
             <form className={styles.form} onSubmit={handleSubmit}>
+              {/* Anti-spam honeypot */}
+              <input
+                type="text"
+                name="_honey"
+                value={formData._honey}
+                onChange={handleChange}
+                style={{ display: 'none' }}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
               <div className={styles.formField}>
                 <label htmlFor="pack">FORMULE SOUHAITÉE</label>
                 <select
@@ -495,9 +567,6 @@ export default function OrganisateursClient() {
                 >
                   <option value="pack-visibilite">
                     🚀 Pack Boost Inscriptions &amp; Course Vedette (149 €)
-                  </option>
-                  <option value="pack-premium-reel">
-                    🎬 Pack Premium : Visibilité + Reel 3D Parcours (290 €)
                   </option>
                   <option value="pack-site">
                     🌟 Création de Site Officiel Dédié (490 € puis 190 €/an)
@@ -589,16 +658,24 @@ export default function OrganisateursClient() {
                 />
               </div>
 
-              <button type="submit" className={styles.submitBtn}>
+              <button type="submit" className={styles.submitBtn} disabled={isSending}>
                 <Send size={18} />
-                <span>ENVOYER MA DEMANDE</span>
+                <span>{isSending ? 'ENVOI EN COURS...' : 'ENVOYER MA DEMANDE'}</span>
               </button>
 
               {submitted && (
                 <div className={styles.successMsg}>
-                  ✓ Votre client mail vient de s&apos;ouvrir avec votre demande pré-remplie. Vous
-                  pouvez aussi nous écrire directement à{' '}
-                  <strong>contact@runvaucluse.fr</strong>.
+                  ✓ Votre demande a bien été envoyée à <strong>contact@runvaucluse.fr</strong> !
+                  Nous vous répondons sous 24 heures.
+                </div>
+              )}
+
+              {errorMsg && (
+                <div
+                  className={styles.successMsg}
+                  style={{ background: '#fef2f2', color: '#991b1b', borderColor: '#fecaca' }}
+                >
+                  {errorMsg}
                 </div>
               )}
             </form>
