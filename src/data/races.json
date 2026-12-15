@@ -715,10 +715,14 @@
     "date": "2027-03-21",
     "name": "La Cairannaise",
     "city": "Cairanne",
-    "distances": "13,5 km (280D+), 6,6 km (170D+)",
+    "distances": "13 km (280D+), 7 km (170D+)",
     "type": "Course nature",
-    "image_url": "/images/poster-la-cairannaise-cairanne.jpg",
-    "description": "Dimanche 21 mars 2027 à 9h30 à Cairanne. Deux parcours nature vallonnés de 13,5 km (280m D+) et 6,6 km (170m D+) à travers les coteaux et le vieux village perché de Cairanne.",
+    "image_url": "/images/poster-la-cairannaise-2027.jpg",
+    "link": "https://www.kms.fr/",
+    "registration_platform": "KMS",
+    "registration_link": "https://www.kms.fr/",
+    "description": "1ère édition de La Cairannaise le dimanche 21 mars 2027 à 9h30 à Cairanne, organisée par CairaNaTrail. Deux courses nature chronométrées (inscriptions sur KMS.fr) : La Ventabren (13 km / 280m D+) et La Pitchoune (7 km / 170m D+) à travers les coteaux et le vieux village perché de Cairanne.",
+    "updated_at": "2026-12-15",
     "slug": "la-cairannaise-cairanne"
   },
   {
