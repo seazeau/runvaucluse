@@ -36,7 +36,7 @@ export default function Navbar() {
           <Link href={isHome ? "#calendrier" : "/#calendrier"} className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>Calendrier</Link>
           <Link href="/resultats" className={`${styles.navLink} ${pathname.startsWith('/resultats') ? styles.active : ''}`} onClick={() => setIsMobileMenuOpen(false)}>RÉSULTATS</Link>
           <Link href="/records" className={`${styles.navLink} ${pathname.startsWith('/records') || pathname.startsWith('/wall-of-fame') ? styles.active : ''}`} onClick={() => setIsMobileMenuOpen(false)}>RECORDS</Link>
-          <Link href="/shoe-finder" className={`${styles.navLink} ${pathname.startsWith('/shoe-finder') ? styles.active : ''}`} onClick={() => setIsMobileMenuOpen(false)}>SHOE FINDER</Link>
+          <Link href="/organisateurs/" className={`${styles.navLink} ${pathname.startsWith('/organisateurs') ? styles.active : ''}`} onClick={() => setIsMobileMenuOpen(false)}>ORGANISATEURS</Link>
           <a href="https://runpassion.fr/" target="_blank" rel="noopener" className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>
             TESTS &amp; ACTU ↗
           </a>
