@@ -537,16 +537,17 @@
     "date": "2027-02-21",
     "name": "Course des Falaises",
     "city": "Joucas",
-    "distances": "20 km (750D+), 14 km (550D+), 7 km (250D+), marche 5 km, courses enfants",
-    "type": "Course sur route FFA",
+    "distances": "20 km (800D+), 14 km (550D+), 7 km (250D+), 5 km (200D+), randonnée, enfants 1 & 3 km",
+    "type": "Trail",
     "label": "CV",
     "contact": "Éric Laugier (06 88 02 30 88 / laugiereric@orange.fr)",
-    "image_url": "/images/poster-course-des-falaises-joucas.jpg",
+    "image_url": "/images/poster-course-des-falaises-2027.jpg",
     "link": "https://www.luberonterrederaid.fr",
     "facebook": "https://www.facebook.com/traildesfalaisesjoucas/",
     "instagram": "https://www.instagram.com/luberonterrederaid/",
     "slug": "course-des-falaises-joucas",
-    "description": "Dimanche 21 février 2027 à Joucas (départs à partir de 9h30). Épreuves nature de 20 km (750m D+), 14 km (550m D+), 7 km (250m D+), marche 5 km et courses enfants face aux falaises ocre du Luberon."
+    "updated_at": "2026-12-15",
+    "description": "Dimanche 21 février 2027 à Joucas (2ème manche des Kookabarra Trail Series, Challenge Amandine du 1er km). Départs courses à 9h30 : 20 km (800m D+), 14 km (550m D+), 7 km (250m D+) et 5 km (200m D+). Randonnée à 9h35 et courses enfants (1 km & 3 km) à 12h00 face aux falaises ocre du Luberon."
   },
   {
     "id": 106,
