@@ -572,8 +572,9 @@
     "city": "Travaillan",
     "distances": "MN 18 km, MNC 14 km, MN 9 km, MN 6 km, MN enfants",
     "type": "Course nature",
-    "image_url": "/images/poster-la-nordique-vauclusienne-travaillan.jpg",
-    "description": "Samedi 6 mars 2027 à Travaillan (départs de 9h à 14h). Grand rendez-vous dédié à la Marche Nordique en Vaucluse : Marche Nordique Compétition (14 km), épreuves Open de 18 km, 9 km, 6 km et formats enfants.",
+    "image_url": "/images/poster-nordique-vauclusienne-2027.jpg",
+    "description": "Samedi 6 et dimanche 7 mars 2027 à la Salle des fêtes de Travaillan (Travaillan – Camaret-sur-Aigues). Grand rendez-vous dédié à la Marche Nordique en Vaucluse : courses pédestres, Marche Nordique Compétition (14 km), épreuves Open (18 km, 9 km, 6 km), initiations, formats enfants et animations.",
+    "updated_at": "2026-12-15",
     "slug": "la-nordique-vauclusienne-travaillan"
   },
   {
@@ -592,16 +593,17 @@
     "date": "2027-03-07",
     "name": "32ème Foulée des Chasselas",
     "city": "Le Thor",
-    "distances": "11 km (200D+), 5 km (100D+), marche 7 km (150D+)",
+    "distances": "11,5 km (200D+), 5 km (100D+), marche 7 km, enfants 990 m",
     "type": "Course nature",
     "label": "CV",
     "contact": "Jean-Philippe Escobar (06 76 78 81 99 / escobar.jp2@wanadoo.fr)",
-    "image_url": "/images/poster-foulee-des-chasselas.jpg",
+    "image_url": "/images/poster-foulee-du-chasselas-2027.jpg",
     "link": "http://fouleeduchasselas.com",
     "facebook": "https://www.facebook.com/lafouleeduchasselas/",
     "instagram": "https://www.instagram.com/lafouleeduchasselas/",
     "slug": "31eme-foulee-du-chasselas-le-thor",
-    "description": "Dimanche 7 mars 2027 au Thor (départs 9h30 et 9h45). 32ème édition avec parcours de 11 km (200m D+), 5 km (100m D+) et marche 7 km (150m D+) autour de la colline de Thouzon."
+    "updated_at": "2026-12-15",
+    "description": "Dimanche 7 mars 2027 à 9h30 au Thor (départ Boulodrome — Souvenir Gilbert Jouval). 32ème édition sur parcours pleine nature : 11,5 km, 5 km, marche 7 km et course enfants 990 m autour de la colline de Thouzon."
   },
   {
     "id": 12,
