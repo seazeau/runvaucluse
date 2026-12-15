@@ -12,6 +12,7 @@ import NutripurePartnerCard from '@/components/NutripurePartnerCard';
 import BlackFridayTop4Banner from '@/components/BlackFridayTop4Banner';
 import ShoeFinder from '@/components/ShoeFinder';
 import TrackedRegistrationLink from '@/components/TrackedRegistrationLink';
+import RaceShoeQuickPick from '@/components/RaceShoeQuickPick';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -412,6 +413,15 @@ export default async function RaceDetailPage({ params }: { params: Promise<{ slu
 
                 {!race.is_cancelled && <CyberCardGenerator race={race} />}
               </div>
+
+              {!race.is_cancelled && (
+                <RaceShoeQuickPick
+                  raceSlug={race.slug}
+                  raceName={race.name}
+                  raceType={race.type}
+                  raceDistances={race.distances}
+                />
+              )}
 
               <div className={styles.socialRow}>
                 {race.website && (

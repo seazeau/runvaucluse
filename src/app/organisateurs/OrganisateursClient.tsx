@@ -47,8 +47,10 @@ export default function OrganisateursClient() {
 
     const packLabels: { [k: string]: string } = {
       'pack-gratuit': 'Pack 1 : Référencement Gratuit (Mise à jour / Inscription)',
-      'pack-visibilite': 'Pack 2 : Visibilité & Course Vedette (149 €)',
+      'pack-visibilite': 'Pack 2 : Boost Inscriptions & Course Vedette (149 €)',
+      'pack-premium-reel': 'Pack Premium : Visibilité + Reel 3D Parcours (290 €)',
       'pack-site': 'Pack 3 : Création de Site Internet Dédié (490 € + 190 €/an)',
+      'partenaire-local': 'Sponsoring Local : Partenaire Officiel du Calendrier 84 (dès 250 €/mois)',
       'studio-graphique': 'Studio Graphique : Affiche Collector & Vidéo GPX'
     };
 
@@ -92,23 +94,67 @@ export default function OrganisateursClient() {
           </p>
         </header>
 
-        {/* STATS ROW */}
+        {/* STATS ROW — REAL GA4 DATA */}
         <div className={styles.statsRow}>
           <div className={styles.statCard}>
-            <div className={styles.statNumber}>105+</div>
-            <div className={styles.statLabel}>Courses Référencées</div>
+            <div className={styles.statNumber}>10 850+</div>
+            <div className={styles.statLabel}>Coureurs Actifs / Mois</div>
           </div>
           <div className={styles.statCard}>
-            <div className={styles.statNumber}>100%</div>
-            <div className={styles.statLabel}>Vaucluse & Ventoux</div>
+            <div className={styles.statNumber}>20 700+</div>
+            <div className={styles.statLabel}>Pages Vues / Mois</div>
           </div>
           <div className={styles.statCard}>
-            <div className={styles.statNumber}>N°1</div>
-            <div className={styles.statLabel}>Média Running Local</div>
+            <div className={styles.statNumber}>3 800+</div>
+            <div className={styles.statLabel}>Clics Billetteries / Mois</div>
           </div>
           <div className={styles.statCard}>
-            <div className={styles.statNumber}>0 €</div>
-            <div className={styles.statLabel}>Référencement Basique</div>
+            <div className={styles.statNumber}>107</div>
+            <div className={styles.statLabel}>Courses du 84 Référencées</div>
+          </div>
+        </div>
+
+        {/* REAL GA4 PROOF BAR */}
+        <div
+          style={{
+            background: '#111417',
+            color: '#ffffff',
+            borderRadius: '18px',
+            padding: '1.5rem 2rem',
+            marginBottom: '3rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fb923c' }}>
+              <TrendingUp size={13} style={{ display: 'inline', marginRight: '6px', verticalAlign: '-2px' }} />
+              RÉSULTATS MESURÉS SUR GOOGLE ANALYTICS 4 (30 DERNIERS JOURS)
+            </span>
+            <span style={{ fontSize: '0.78rem', opacity: 0.7 }}>Clics directs envoyés vers les plateformes d&apos;inscription</span>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '0.85rem' }}>
+            <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '12px', padding: '0.9rem 1rem' }}>
+              <div style={{ fontSize: '1.4rem', fontWeight: 900, fontStyle: 'italic', color: '#fb923c' }}>669 clics</div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700 }}>Éco-Trail de Noël</div>
+              <div style={{ fontSize: '0.74rem', opacity: 0.65 }}>Cavaillon • vers Njuko</div>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '12px', padding: '0.9rem 1rem' }}>
+              <div style={{ fontSize: '1.4rem', fontWeight: 900, fontStyle: 'italic', color: '#fb923c' }}>453 clics</div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700 }}>Terra Ventoux</div>
+              <div style={{ fontSize: '0.74rem', opacity: 0.65 }}>Mormoiron • vers JF-Chronotrail</div>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '12px', padding: '0.9rem 1rem' }}>
+              <div style={{ fontSize: '1.4rem', fontWeight: 900, fontStyle: 'italic', color: '#fb923c' }}>423 clics</div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700 }}>Trail de Beaumes-de-Venise</div>
+              <div style={{ fontSize: '0.74rem', opacity: 0.65 }}>Beaumes • vers Njuko</div>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '12px', padding: '0.9rem 1rem' }}>
+              <div style={{ fontSize: '1.4rem', fontWeight: 900, fontStyle: 'italic', color: '#fb923c' }}>162 clics</div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700 }}>Trail AOC Châteauneuf</div>
+              <div style={{ fontSize: '0.74rem', opacity: 0.65 }}>1ère édition • en 12 jours</div>
+            </div>
           </div>
         </div>
 
@@ -202,7 +248,11 @@ export default function OrganisateursClient() {
                   </li>
                   <li className={styles.featureItem}>
                     <Check size={18} className={styles.featureIcon} />
-                    <span>Mise en avant sur nos fiches conseils et dossiers thématiques</span>
+                    <span><strong>Rapport chiffré GA4 post-course</strong> (vues exactes + clics envoyés vers votre billetterie)</span>
+                  </li>
+                  <li className={styles.featureItem}>
+                    <Check size={18} className={styles.featureIcon} />
+                    <span>Option <strong>Pack Premium + Reel 3D parcours</strong> disponible à 290 €</span>
                   </li>
                 </ul>
               </div>
@@ -287,6 +337,43 @@ export default function OrganisateursClient() {
           </div>
         </section>
 
+        {/* LOCAL SPONSORS BANNER */}
+        <div
+          style={{
+            background: '#ffffff',
+            border: '2px solid #111417',
+            borderRadius: '20px',
+            padding: '2rem',
+            marginBottom: '2rem',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '1.5rem',
+          }}
+        >
+          <div style={{ maxWidth: '680px' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#2563eb', marginBottom: '0.45rem' }}>
+              MAGASINS RUNNING • KINÉS / PODOLOGUES • COACHS • MARQUES LOCALES
+            </div>
+            <h3 style={{ fontSize: '1.45rem', fontWeight: 900, fontStyle: 'italic', margin: '0 0 0.5rem', color: '#111417' }}>
+              DEVENEZ PARTENAIRE OFFICIEL DU CALENDRIER 84 (DÈS 250 € / MOIS)
+            </h3>
+            <p style={{ fontSize: '0.94rem', lineHeight: 1.6, color: '#475569', margin: 0 }}>
+              Touchez directement <strong>10 850+ coureurs vauclusiens chaque mois</strong> sur nos 107 fiches courses, le calendrier et nos pages résultats. Emplacement exclusif par secteur d&apos;activité + bilan mensuel d&apos;impressions et de clics.
+            </p>
+          </div>
+          <button
+            type="button"
+            className={`${styles.packCta} ${styles.packCtaPrimary}`}
+            style={{ width: 'auto', padding: '0.95rem 1.6rem' }}
+            onClick={() => handleSelectPack('partenaire-local')}
+          >
+            <span>Devenir Partenaire Local</span>
+            <ArrowRight size={16} />
+          </button>
+        </div>
+
         {/* STUDIO BANNER */}
         <div className={styles.studioBanner}>
           <div>
@@ -351,9 +438,11 @@ export default function OrganisateursClient() {
                   onChange={handleChange}
                   required
                 >
-                  <option value="pack-site">🌟 Pack 3 : Création de Site Dédié (490 € puis 190 €/an)</option>
-                  <option value="pack-visibilite">🚀 Pack 2 : Visibilité & Course Vedette (149 €)</option>
-                  <option value="pack-gratuit">✅ Pack 1 : Référencement Gratuit (0 €)</option>
+                  <option value="pack-visibilite">🚀 Pack Boost Inscriptions &amp; Course Vedette (149 €)</option>
+                  <option value="pack-premium-reel">🎬 Pack Premium : Visibilité + Reel 3D Parcours (290 €)</option>
+                  <option value="pack-site">🌟 Création de Site Dédié (490 € puis 190 €/an)</option>
+                  <option value="partenaire-local">🏪 Partenaire / Sponsor Local Calendrier 84 (dès 250 €/mois)</option>
+                  <option value="pack-gratuit">✅ Référencement Gratuit (0 €)</option>
                   <option value="studio-graphique">🎨 Studio : Affiche Collector ou Vidéo GPX</option>
                 </select>
               </div>
