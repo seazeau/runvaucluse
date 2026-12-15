@@ -41,6 +41,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${baseUrl}/trail-vaucluse/`,
+      lastModified: today,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/courses-route-vaucluse/`,
+      lastModified: today,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/explorer/`,
       lastModified: baselineDate,
       changeFrequency: 'weekly',

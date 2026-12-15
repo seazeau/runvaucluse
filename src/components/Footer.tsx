@@ -53,15 +53,15 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* SEO Cities Column */}
+          {/* SEO Hubs Column */}
           <div className={styles.linksCol}>
             <h4 className={styles.colTitle}>COURSE VAUCLUSE</h4>
             <ul className={styles.linksList}>
-              <li><Link href="/#calendrier"><ChevronRight size={12} /> Trail Avignon</Link></li>
-              <li><Link href="/#calendrier"><ChevronRight size={12} /> Running Carpentras</Link></li>
-              <li><Link href="/#calendrier"><ChevronRight size={12} /> Course Orange</Link></li>
-              <li><Link href="/#calendrier"><ChevronRight size={12} /> Trail du Ventoux</Link></li>
-              <li><Link href="/#calendrier"><ChevronRight size={12} /> Foulées de Cavaillon</Link></li>
+              <li><Link href="/trail-vaucluse/"><ChevronRight size={12} /> Calendrier Trail Vaucluse</Link></li>
+              <li><Link href="/courses-route-vaucluse/"><ChevronRight size={12} /> Courses sur Route (10 km / Semi)</Link></li>
+              <li><Link href="/explorer/"><ChevronRight size={12} /> Itinéraires &amp; GPX Vaucluse</Link></li>
+              <li><Link href="/shoe-finder/"><ChevronRight size={12} /> Shoe Finder Running &amp; Trail</Link></li>
+              <li><Link href="/race/marathon-davignon-avignon/"><ChevronRight size={12} /> Marathon d&apos;Avignon 2027</Link></li>
             </ul>
           </div>
 

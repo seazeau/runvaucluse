@@ -11,7 +11,8 @@ import ShoeFinder from '@/components/ShoeFinder';
 import RunPassionMediaBanner from '@/components/RunPassionMediaBanner';
 import { Race } from '@/lib/types';
 import styles from './page.module.css';
-import { Plus, AlertCircle, Calendar } from 'lucide-react';
+import { Plus, AlertCircle, Calendar, Mountain, Timer } from 'lucide-react';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 
 // Direct import for static export reliability
@@ -47,9 +48,17 @@ export default async function Home() {
             <p className={styles.sectionDesc}>
               Toutes les prochaines épreuves officielles en Vaucluse. Consultez les parcours, dates et préparez vos dossards.
             </p>
-            <a href="#contact" className={styles.organizerCTA}>
-              <Plus size={14} /> PROPOSER UNE COURSE / SIGNALER UNE ERREUR <AlertCircle size={14} />
-            </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', justifyContent: 'center', marginTop: '0.5rem' }}>
+              <Link href="/trail-vaucluse/" className={styles.organizerCTA}>
+                <Mountain size={14} /> CALENDRIER TRAIL VAUCLUSE 2027
+              </Link>
+              <Link href="/courses-route-vaucluse/" className={styles.organizerCTA}>
+                <Timer size={14} /> COURSES SUR ROUTE (10 KM / SEMI / MARATHON)
+              </Link>
+              <a href="#contact" className={styles.organizerCTA}>
+                <Plus size={14} /> PROPOSER UNE COURSE / SIGNALER UNE ERREUR <AlertCircle size={14} />
+              </a>
+            </div>
           </header>
           
           <RaceList initialRaces={racesData as Race[]} />
