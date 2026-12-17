@@ -1221,6 +1221,18 @@
     "description": "Samedi 12 juin 2027 à 18h à Sérignan-du-Comtat. Course nature de 12 km (250m D+) sur les traces du célèbre naturaliste dans le massif d’Uchaux."
   },
   {
+    "id": 108,
+    "date": "2027-06-12",
+    "name": "Trail du Patrimoine Lacostois",
+    "city": "Lacoste",
+    "distances": "13 km (350D+)",
+    "type": "Trail",
+    "contact": "Florian Balbo (florian.balbo@hotmail.fr)",
+    "slug": "trail-du-patrimoine-lacostois-lacoste",
+    "updated_at": "2026-12-17",
+    "description": "Samedi 12 juin 2027 à Lacoste (départ à 19h00, 350 coureurs attendus).\n\nUn trail semi-nocturne de 13 km pour 350 m de dénivelé positif autour de la découverte du patrimoine du Luberon, avec une arrivée exceptionnelle dans un site historique.\n\n🎉 Au programme : activités dès la fin d'après-midi, repas du soir ouvert à tous sur inscription et soirée musicale pour clôturer l'événement."
+  },
+  {
     "id": 41,
     "date": "2027-06-13",
     "name": "Trail Velleron Piegros",
