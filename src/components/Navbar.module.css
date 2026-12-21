@@ -1,21 +1,67 @@
-.navbar {
+.headerWrapper {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 80px;
   z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.topPromoBar {
+  width: 100%;
+  background: #141311;
+  color: #f5f1e8;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.48rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s ease;
+}
+
+.topPromoBar:hover {
+  background: #1f1d1a;
+}
+
+.topPromoBadge {
+  background: #c84b28;
+  color: #ffffff;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.topPromoCta {
+  color: #ff9c75;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.navbar {
+  width: 100%;
+  height: 76px;
   display: flex;
   align-items: center;
   padding: 0 4rem;
   transition: all 0.3s ease;
-  background: rgba(250, 247, 242, 0.85);
+  background: rgba(250, 247, 242, 0.88);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .scrolled {
-  height: 64px;
+  height: 60px;
   background: rgba(250, 247, 242, 0.98);
   box-shadow: 0 4px 25px rgba(0, 0, 0, 0.04);
 }
@@ -173,5 +219,16 @@
     font-family: var(--font-display);
     letter-spacing: 1px;
     color: var(--dark-ink);
+  }
+}
+
+
+@media (max-width: 640px) {
+  .topPromoBar {
+    font-size: 0.7rem;
+    padding: 0.42rem 0.65rem;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    text-align: center;
   }
 }
