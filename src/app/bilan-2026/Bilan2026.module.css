@@ -280,6 +280,32 @@
   color: #ffffff;
 }
 
+.actionBtnWrapped {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: #c84b28;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(200, 75, 40, 0.28);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.actionBtnWrapped:hover {
+  transform: translateY(-1px);
+  background: #ad3d1e;
+  box-shadow: 0 12px 28px rgba(200, 75, 40, 0.36);
+}
+
 .actionBtnPrimary {
   width: 100%;
   display: inline-flex;

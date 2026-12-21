@@ -4,7 +4,8 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { toPng } from 'html-to-image';
-import { Search, Download, Share2, X, User, Link2, Check } from 'lucide-react';
+import { Search, Download, Share2, X, User, Link2, Check, Play } from 'lucide-react';
+import WrappedStoryPlayer from './WrappedStoryPlayer';
 import styles from './Bilan2026.module.css';
 
 interface RaceEntry {
@@ -80,6 +81,7 @@ export default function Bilan2026Client() {
   const [format, setFormat] = useState<FormatKey>('story');
   const [isExporting, setIsExporting] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [showWrapped, setShowWrapped] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -227,7 +229,7 @@ export default function Bilan2026Client() {
           <span className={styles.eyebrow}>SAISON 2026 • VAUCLUSE (84)</span>
           <h1 className={styles.title}>TON BILAN 2026</h1>
           <p className={styles.subtitle}>
-            Recherche ton nom parmi <strong>{runners.length > 0 ? runners.length.toLocaleString('fr-FR') : '27 900+'} coureurs</strong> et télécharge ton affiche récap prête pour Instagram.
+            Recherche ton nom parmi <strong>{runners.length > 0 ? runners.length.toLocaleString('fr-FR') : '27 900+'} coureurs</strong>, lance ton Wrapped vidéo animé ou télécharge ton affiche récap pour Instagram.
           </p>
         </header>
 
@@ -304,6 +306,18 @@ export default function Bilan2026Client() {
           <div className={styles.workspace}>
             {/* CONTROLS */}
             <aside className={styles.controlsPanel}>
+              <div className={styles.controlGroup}>
+                <span className={styles.controlLabel}>WRAPPED VIDÉO</span>
+                <button
+                  type="button"
+                  className={styles.actionBtnWrapped}
+                  onClick={() => setShowWrapped(true)}
+                >
+                  <Play size={16} fill="currentColor" />
+                  <span>LANCER MON WRAPPED</span>
+                </button>
+              </div>
+
               <div className={styles.controlGroup}>
                 <span className={styles.controlLabel}>ÉDITION</span>
                 <div className={styles.themeGrid}>
@@ -490,6 +504,26 @@ export default function Bilan2026Client() {
           </div>
         )}
       </div>
+
+      {selected && stats && (
+        <WrappedStoryPlayer
+          isOpen={showWrapped}
+          onClose={() => setShowWrapped(false)}
+          onDownloadPng={handleDownload}
+          runnerName={selected.n}
+          runnerSlug={selected.s}
+          club={selected.club}
+          totalRaces={selected.count}
+          totalKm={stats.totalKm}
+          totalDuration={stats.totalDuration}
+          bestRank={stats.bestRank}
+          rank84={stats.rank84}
+          pct={stats.pct}
+          podiums={stats.podiums}
+          totalRunnersCount={runners.length}
+          topRaces={selected.r.slice(0, 5)}
+        />
+      )}
     </main>
   );
 }

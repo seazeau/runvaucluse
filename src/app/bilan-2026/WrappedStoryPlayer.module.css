@@ -1,0 +1,332 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 10, 11, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.phoneFrame {
+  position: relative;
+  width: min(410px, 100%);
+  height: min(730px, 92vh);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+/* Progress Bars (exact Instagram / Spotify Wrapped top bar) */
+.progressBarRow {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 30;
+  display: flex;
+  gap: 5px;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 99px;
+  transform-origin: left center;
+}
+
+/* Top Controls */
+.topControls {
+  position: absolute;
+  top: 28px;
+  left: 16px;
+  right: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brandPill {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(6px);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.iconRow {
+  display: flex;
+  gap: 6px;
+}
+
+.ctrlBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.ctrlBtn:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Tap navigation zones */
+.tapPrev,
+.tapNext {
+  position: absolute;
+  top: 70px;
+  bottom: 92px;
+  z-index: 20;
+  cursor: pointer;
+}
+
+.tapPrev {
+  left: 0;
+  width: 32%;
+}
+
+.tapNext {
+  right: 0;
+  width: 68%;
+}
+
+/* SLIDE BASES */
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 78px 28px 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.slideIntro {
+  background: linear-gradient(155deg, #c84b28 0%, #983217 65%, #190e0a 100%);
+  color: #fffaf2;
+}
+
+.slideKm {
+  background: #111112;
+  color: #f6f3ec;
+}
+
+.slideRank {
+  background: #ffcd05;
+  color: #111111;
+}
+
+.slideRaces {
+  background: #f3ede1;
+  color: #141311;
+}
+
+.slideFinal {
+  background: linear-gradient(160deg, #161513 0%, #241913 60%, #c84b28 100%);
+  color: #ffffff;
+}
+
+/* SLIDE TYPOGRAPHY */
+.kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.78;
+  margin-bottom: 12px;
+}
+
+.bigDisplay {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: 46px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.giantNum {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: 108px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  margin: 6px 0 10px;
+}
+
+.subText {
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0.85;
+  margin-top: 14px;
+  max-width: 310px;
+}
+
+.accentRule {
+  width: 56px;
+  height: 4px;
+  background: currentColor;
+  margin: 20px 0;
+  opacity: 0.45;
+}
+
+.statLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono, monospace);
+}
+
+.statLineDark {
+  border-bottom: 1px solid rgba(20, 19, 17, 0.16);
+}
+
+.statLineVal {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: 26px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.raceStaggerList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.raceStaggerItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(20, 19, 17, 0.16);
+}
+
+.raceStaggerName {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.raceStaggerMeta {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  color: #6f6a60;
+  margin-top: 2px;
+}
+
+.raceStaggerTime {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 800;
+  color: #c84b28;
+  white-space: nowrap;
+}
+
+/* BOTTOM BAR INSIDE PLAYER */
+.bottomBar {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+}
+
+.videoBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: #ffffff;
+  color: #141311;
+  border: none;
+  border-radius: 999px;
+  padding: 0.82rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.videoBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #ffcd05;
+}
+
+.videoBtn:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.replayBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 0.82rem 1rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.replayBtn:hover {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 0;
+  }
+
+  .phoneFrame {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+}
