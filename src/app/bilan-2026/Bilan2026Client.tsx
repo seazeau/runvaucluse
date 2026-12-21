@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { toPng } from 'html-to-image';
-import { Search, Download, Share2, X, Sparkles, User, Link2, Check } from 'lucide-react';
+import { Search, Download, Share2, X, User, Link2, Check } from 'lucide-react';
 import styles from './Bilan2026.module.css';
 
 interface RaceEntry {
@@ -27,7 +27,7 @@ interface RunnerData {
   wins: number;
 }
 
-type ThemeKey = 'noir' | 'ocre' | 'neon';
+type ThemeKey = 'provence' | 'carbone' | 'ventoux';
 type FormatKey = 'story' | 'post';
 
 function parseDistanceKm(eventName: string): number {
@@ -58,7 +58,7 @@ function formatTotalDuration(totalSec: number): string {
   const h = Math.floor(totalSec / 3600);
   const m = Math.floor((totalSec % 3600) / 60);
   if (h === 0) return `${m} min`;
-  return `${h}h ${String(m).padStart(2, '0')}m`;
+  return `${h}h${String(m).padStart(2, '0')}`;
 }
 
 function normalizeSearch(str: string): string {
@@ -76,7 +76,7 @@ export default function Bilan2026Client() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<RunnerData | null>(null);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [theme, setTheme] = useState<ThemeKey>('noir');
+  const [theme, setTheme] = useState<ThemeKey>('provence');
   const [format, setFormat] = useState<FormatKey>('story');
   const [isExporting, setIsExporting] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -95,7 +95,6 @@ export default function Bilan2026Client() {
             setQuery(found.n);
           }
         } else if (data.length > 0) {
-          // Default showcase runner so the user sees the card immediately
           setSelected(data[0]);
         }
         setLoading(false);
@@ -124,7 +123,6 @@ export default function Bilan2026Client() {
     let totalSec = 0;
     let bestRank = 999999;
     let podiums = 0;
-    let hasVentoux = false;
 
     for (const r of selected.r) {
       totalKm += parseDistanceKm(r.en);
@@ -134,22 +132,11 @@ export default function Bilan2026Client() {
         if (rk < bestRank) bestRank = rk;
         if (rk <= 3) podiums++;
       }
-      if (/ventoux|bédoin|bedoin|malauc/i.test(r.rn)) {
-        hasVentoux = true;
-      }
     }
 
     const rankIndex = runners.findIndex((x) => x.s === selected.s);
     const rank84 = rankIndex >= 0 ? rankIndex + 1 : 1;
     const pct = runners.length > 0 ? Math.max(1, Math.ceil((rank84 / runners.length) * 100)) : 1;
-
-    let archetype = 'FINISHER VAUCLUSE 2026';
-    if (selected.wins >= 1) archetype = '🏆 VAINQUEUR DU 84';
-    else if (podiums >= 1) archetype = '🥇 MACHINE À PODIUMS';
-    else if (selected.count >= 10) archetype = '🔥 INFATIGABLE DU 84';
-    else if (totalKm >= 100) archetype = '🏔️ AVALEUR DE KILOMÈTRES';
-    else if (hasVentoux) archetype = '⛰️ DOMPTEUR DU VENTOUX';
-    else if (selected.count >= 4) archetype = '⚡ RÉGULIER DU VAUCLUSE';
 
     const maxRacesToShow = format === 'story' ? 5 : 3;
     const topRaces = selected.r.slice(0, maxRacesToShow);
@@ -161,7 +148,6 @@ export default function Bilan2026Client() {
       podiums,
       rank84,
       pct,
-      archetype,
       topRaces,
     };
   }, [selected, runners, format]);
@@ -183,7 +169,7 @@ export default function Bilan2026Client() {
     try {
       const dataUrl = await toPng(cardRef.current, { cacheBust: true, pixelRatio: 3 });
       const link = document.createElement('a');
-      link.download = `runvaucluse-bilan-2026-${selected.s}.png`;
+      link.download = `runvaucluse-2026-${selected.s}.png`;
       link.href = dataUrl;
       link.click();
     } catch (err) {
@@ -205,8 +191,8 @@ export default function Bilan2026Client() {
         if (navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
-            title: `Mon Bilan 2026 RunVaucluse — ${selected.n}`,
-            text: `${selected.count} courses et ${stats.totalKm} km en compétition dans le Vaucluse en 2026 ! Fais ta carte sur runvaucluse.fr/bilan-2026 #RunVaucluse`,
+            title: `Ma saison 2026 en Vaucluse — ${selected.n}`,
+            text: `${selected.count} courses et ${stats.totalKm} km dans le 84 en 2026 ! Génère ta carte sur runvaucluse.fr/bilan-2026 #RunVaucluse`,
           });
           return;
         }
@@ -228,32 +214,31 @@ export default function Bilan2026Client() {
   };
 
   const themeClass =
-    theme === 'noir' ? styles.themeNoir : theme === 'ocre' ? styles.themeOcre : styles.themeNeon;
+    theme === 'provence'
+      ? styles.themeProvence
+      : theme === 'carbone'
+      ? styles.themeCarbone
+      : styles.themeVentoux;
 
   return (
     <main className={styles.page}>
       <div className="container">
         <header className={styles.hero}>
-          <span className={styles.eyebrow}>
-            <Sparkles size={13} />
-            RUNVAUCLUSE WRAPPED • SAISON 2026
-          </span>
-          <h1 className={styles.title}>
-            TA CARTE RÉCAP <span className={styles.titleAccent}>2026</span>
-          </h1>
+          <span className={styles.eyebrow}>SAISON 2026 • VAUCLUSE (84)</span>
+          <h1 className={styles.title}>TON BILAN 2026</h1>
           <p className={styles.subtitle}>
-            Tape ton nom parmi nos <strong>{runners.length > 0 ? runners.length.toLocaleString('fr-FR') : '27 900+'} coureurs du Vaucluse</strong> et télécharge ta carte Story Instagram officielle en 1 clic.
+            Recherche ton nom parmi <strong>{runners.length > 0 ? runners.length.toLocaleString('fr-FR') : '27 900+'} coureurs</strong> et télécharge ton affiche récap prête pour Instagram.
           </p>
         </header>
 
         {/* SEARCH BAR */}
         <div className={styles.searchSection}>
           <div className={styles.searchInputWrap}>
-            <Search size={20} color="#ff5c1a" />
+            <Search size={19} color="#c84b28" />
             <input
               type="text"
               className={styles.searchInput}
-              placeholder={loading ? 'Chargement des 27 900 coureurs...' : 'Tape ton nom ou prénom (ex: Dupont)...'}
+              placeholder={loading ? 'Chargement des classements 2026...' : 'Tape ton nom ou prénom...'}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -269,7 +254,7 @@ export default function Bilan2026Client() {
                   setQuery('');
                   setShowDropdown(false);
                 }}
-                aria-label="Effacer la recherche"
+                aria-label="Effacer"
               >
                 <X size={15} />
               </button>
@@ -307,87 +292,87 @@ export default function Bilan2026Client() {
                   className={styles.exampleBtn}
                   onClick={() => handleSelectRunner(ex)}
                 >
-                  {ex.n} ({ex.count})
+                  {ex.n}
                 </button>
               ))}
             </div>
           )}
         </div>
 
-        {/* GENERATOR WORKSPACE */}
+        {/* WORKSPACE */}
         {selected && stats && (
           <div className={styles.workspace}>
-            {/* LEFT CONTROLS */}
+            {/* CONTROLS */}
             <aside className={styles.controlsPanel}>
               <div className={styles.controlGroup}>
-                <span className={styles.controlLabel}>1. THÈME VISUEL</span>
+                <span className={styles.controlLabel}>ÉDITION</span>
                 <div className={styles.themeGrid}>
                   <button
                     type="button"
-                    className={`${styles.themeBtn} ${theme === 'noir' ? styles.themeBtnActive : ''}`}
-                    onClick={() => setTheme('noir')}
+                    className={`${styles.themeBtn} ${theme === 'provence' ? styles.themeBtnActive : ''}`}
+                    onClick={() => setTheme('provence')}
                   >
                     <span
                       className={styles.swatch}
-                      style={{ background: 'linear-gradient(135deg, #0b0b0d 55%, #ff5c1a 100%)' }}
+                      style={{ background: 'linear-gradient(135deg, #f3ede1 55%, #c84b28 100%)' }}
                     />
-                    <span>Noir &amp; Feu</span>
+                    <span>Provence</span>
                   </button>
                   <button
                     type="button"
-                    className={`${styles.themeBtn} ${theme === 'ocre' ? styles.themeBtnActive : ''}`}
-                    onClick={() => setTheme('ocre')}
+                    className={`${styles.themeBtn} ${theme === 'carbone' ? styles.themeBtnActive : ''}`}
+                    onClick={() => setTheme('carbone')}
                   >
                     <span
                       className={styles.swatch}
-                      style={{ background: 'linear-gradient(135deg, #c85c34 40%, #ffd166 100%)' }}
+                      style={{ background: 'linear-gradient(135deg, #111112 55%, #fc4c02 100%)' }}
+                    />
+                    <span>Carbone</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.themeBtn} ${theme === 'ventoux' ? styles.themeBtnActive : ''}`}
+                    onClick={() => setTheme('ventoux')}
+                  >
+                    <span
+                      className={styles.swatch}
+                      style={{ background: 'linear-gradient(135deg, #ffcd05 60%, #111111 100%)' }}
                     />
                     <span>Ventoux</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`${styles.themeBtn} ${theme === 'neon' ? styles.themeBtnActive : ''}`}
-                    onClick={() => setTheme('neon')}
-                  >
-                    <span
-                      className={styles.swatch}
-                      style={{ background: 'linear-gradient(135deg, #060913 45%, #38bdf8 100%)' }}
-                    />
-                    <span>Night Trail</span>
                   </button>
                 </div>
               </div>
 
               <div className={styles.controlGroup}>
-                <span className={styles.controlLabel}>2. FORMAT</span>
+                <span className={styles.controlLabel}>FORMAT</span>
                 <div className={styles.formatGrid}>
                   <button
                     type="button"
                     className={`${styles.formatBtn} ${format === 'story' ? styles.formatBtnActive : ''}`}
                     onClick={() => setFormat('story')}
                   >
-                    📱 Story (9:16)
+                    Story (9:16)
                   </button>
                   <button
                     type="button"
                     className={`${styles.formatBtn} ${format === 'post' ? styles.formatBtnActive : ''}`}
                     onClick={() => setFormat('post')}
                   >
-                    🖼️ Post (4:5)
+                    Post (4:5)
                   </button>
                 </div>
               </div>
 
               <div className={styles.controlGroup}>
-                <span className={styles.controlLabel}>3. EXPORTER &amp; PARTAGER</span>
+                <span className={styles.controlLabel}>PARTAGE</span>
                 <button
                   type="button"
                   className={styles.actionBtnPrimary}
                   onClick={handleShare}
                   disabled={isExporting}
                 >
-                  <Share2 size={17} />
-                  <span>{isExporting ? 'GÉNÉRATION HD...' : 'PARTAGER EN STORY'}</span>
+                  <Share2 size={16} />
+                  <span>{isExporting ? 'GÉNÉRATION...' : 'PARTAGER EN STORY'}</span>
                 </button>
                 <button
                   type="button"
@@ -395,98 +380,110 @@ export default function Bilan2026Client() {
                   onClick={handleDownload}
                   disabled={isExporting}
                 >
-                  <Download size={16} />
-                  <span>Télécharger l&apos;image PNG HD</span>
+                  <Download size={15} />
+                  <span>Télécharger PNG HD</span>
                 </button>
                 <button
                   type="button"
                   className={styles.actionBtnSecondary}
                   onClick={handleCopyLink}
                 >
-                  {copiedLink ? <Check size={16} color="#4ade80" /> : <Link2 size={16} />}
-                  <span>{copiedLink ? 'Lien copié !' : 'Copier le lien de ma carte'}</span>
+                  {copiedLink ? <Check size={15} color="#16a34a" /> : <Link2 size={15} />}
+                  <span>{copiedLink ? 'Lien copié !' : 'Copier le lien'}</span>
                 </button>
                 <Link href={`/coureur/?c=${selected.s}`} className={styles.actionBtnSecondary}>
-                  <User size={16} />
-                  <span>Voir mon profil complet</span>
+                  <User size={15} />
+                  <span>Fiche coureur complète</span>
                 </Link>
               </div>
             </aside>
 
-            {/* RIGHT LIVE CARD PREVIEW */}
+            {/* EDITORIAL POSTER PREVIEW */}
             <div className={styles.previewColumn}>
               <div
                 ref={cardRef}
-                className={`${styles.wrappedCard} ${themeClass} ${
+                className={`${styles.posterCard} ${themeClass} ${
                   format === 'story' ? styles.formatStory : styles.formatPost
                 }`}
               >
-                <div>
-                  <div className={styles.cardTopBar}>
-                    <div className={styles.cardTopLeft}>
-                      <span className={styles.cardDot} />
-                      <span>RUNVAUCLUSE.FR // WRAPPED</span>
-                    </div>
-                    <span>BILAN 2026</span>
-                  </div>
+                {/* Subtle Mont Ventoux ridge line */}
+                <svg
+                  className={styles.ridgeSvg}
+                  viewBox="0 0 390 110"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0 102 L70 88 L145 72 L220 44 L290 18 L314 14 L334 22 L390 62 L390 110 L0 110 Z"
+                    fill="currentColor"
+                  />
+                </svg>
 
-                  <div className={styles.cardHeader}>
-                    <span className={styles.archetypeBadge}>{stats.archetype}</span>
-                    <h2 className={styles.runnerName}>{selected.n}</h2>
-                    <div className={styles.runnerClub}>
-                      {selected.club || 'COUREUR DU VAUCLUSE (84)'} • TOP {stats.pct}% DU 84
+                <div className={styles.posterInner}>
+                  <div>
+                    <div className={styles.masthead}>
+                      <span className={styles.mastheadBrand}>RUNVAUCLUSE</span>
+                      <span>SAISON 2026 • 84</span>
                     </div>
-                  </div>
 
-                  <div className={styles.statsGrid}>
-                    <div className={styles.statTile}>
-                      <div className={styles.statTileLabel}>COURSES 2026</div>
-                      <div className={styles.statTileVal}>{selected.count}</div>
-                      <div className={styles.statTileSub}>Rang #{stats.rank84} du 84</div>
-                    </div>
-                    <div className={styles.statTile}>
-                      <div className={styles.statTileLabel}>KM EN COURSE</div>
-                      <div className={styles.statTileVal}>{stats.totalKm} km</div>
-                      <div className={styles.statTileSub}>Temps : {stats.totalDuration}</div>
-                    </div>
-                    <div className={styles.statTile}>
-                      <div className={styles.statTileLabel}>MEILLEUR RANG</div>
-                      <div className={styles.statTileVal}>{stats.bestRank}</div>
-                      <div className={styles.statTileSub}>Classement scratch</div>
-                    </div>
-                    <div className={styles.statTile}>
-                      <div className={styles.statTileLabel}>PODIUMS</div>
-                      <div className={styles.statTileVal}>
-                        {stats.podiums > 0 ? stats.podiums : selected.wins}
+                    <div className={styles.identityBlock}>
+                      <div className={styles.seasonTag}>
+                        RANG #{stats.rank84} DU VAUCLUSE · TOP {stats.pct}%
                       </div>
-                      <div className={styles.statTileSub}>
-                        {selected.wins > 0
-                          ? `${selected.wins} victoire${selected.wins > 1 ? 's' : ''}`
-                          : 'Top 3 scratch'}
+                      <h2 className={styles.runnerName}>{selected.n}</h2>
+                      <div className={styles.runnerMeta}>
+                        {selected.club || 'VAUCLUSE, PROVENCE'}
                       </div>
                     </div>
-                  </div>
 
-                  <div className={styles.racesBox}>
-                    <div className={styles.racesBoxTitle}>
-                      MES COURSES MARQUANTES ({selected.r.length})
-                    </div>
-                    {stats.topRaces.map((r, i) => (
-                      <div key={`${r.slug}-${i}`} className={styles.raceRow}>
-                        <span className={styles.raceRowName}>
-                          {r.rn} ({r.en})
-                        </span>
-                        <span className={styles.raceRowMeta}>
-                          #{r.ro} • {r.t.split('.')[0]}
-                        </span>
+                    <div className={styles.heroMetric}>
+                      <div>
+                        <div className={styles.heroBig}>{stats.totalKm}</div>
+                        <div className={styles.heroBigUnit}>KILOMÈTRES EN COURSE</div>
                       </div>
-                    ))}
-                  </div>
-                </div>
 
-                <div className={styles.cardFooter}>
-                  <span>@RUNVAUCLUSE.FR</span>
-                  <span className={styles.cardFooterCta}>RUNVAUCLUSE.FR/BILAN-2026</span>
+                      <div className={styles.secondaryMetrics}>
+                        <div>
+                          <div className={styles.secMetricVal}>{selected.count}</div>
+                          <div className={styles.secMetricLbl}>
+                            {selected.count > 1 ? 'COURSES' : 'COURSE'}
+                          </div>
+                        </div>
+                        <div>
+                          <div className={styles.secMetricVal}>{stats.totalDuration}</div>
+                          <div className={styles.secMetricLbl}>TEMPS CUMULÉ</div>
+                        </div>
+                        <div>
+                          <div className={styles.secMetricVal}>{stats.bestRank}</div>
+                          <div className={styles.secMetricLbl}>MEILLEUR RANG</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className={styles.raceListBlock}>
+                      <div className={styles.raceListHeader}>
+                        <span>PALMARÈS 2026</span>
+                        <span>{stats.podiums > 0 ? `${stats.podiums} PODIUM${stats.podiums > 1 ? 'S' : ''}` : 'CHRONOS OFFICIELS'}</span>
+                      </div>
+                      {stats.topRaces.map((r, i) => (
+                        <div key={`${r.slug}-${i}`} className={styles.raceLine}>
+                          <div className={styles.raceLineLeft}>
+                            <span className={styles.raceLineName}>{r.rn}</span>
+                            <span className={styles.raceLineDist}>
+                              {r.en} · #{r.ro} scratch
+                            </span>
+                          </div>
+                          <span className={styles.raceLineRight}>{r.t.split('.')[0]}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className={styles.cardFooter}>
+                    <span className={styles.cardFooterMuted}>@RUNVAUCLUSE.FR</span>
+                    <span>RUNVAUCLUSE.FR/BILAN-2026</span>
+                  </div>
                 </div>
               </div>
             </div>

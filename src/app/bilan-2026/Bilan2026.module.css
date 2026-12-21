@@ -1,64 +1,52 @@
 .page {
   min-height: 100vh;
-  background: #0c0c0e;
-  color: #ffffff;
-  padding-top: 102px;
-  padding-bottom: 5rem;
-  background-image:
-    radial-gradient(circle at 82% 10%, rgba(255, 92, 26, 0.16) 0%, transparent 40%),
-    radial-gradient(circle at 12% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 45%);
+  background: var(--bg-main, #FAF7F2);
+  color: #141311;
+  padding-top: 106px;
+  padding-bottom: 5.5rem;
 }
 
 .hero {
   text-align: center;
-  max-width: 780px;
-  margin: 0 auto 2.5rem;
+  max-width: 720px;
+  margin: 0 auto 2.25rem;
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+  display: inline-block;
   font-family: var(--font-mono, monospace);
   font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #ff5c1a;
-  background: rgba(255, 92, 26, 0.12);
-  border: 1px solid rgba(255, 92, 26, 0.35);
-  padding: 0.42rem 0.95rem;
-  border-radius: 999px;
-  margin-bottom: 1.25rem;
+  color: #c84b28;
+  margin-bottom: 0.85rem;
 }
 
 .title {
   font-family: var(--font-display, 'Inter', sans-serif);
-  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-size: clamp(2.5rem, 5.5vw, 4.3rem);
   font-weight: 900;
   font-style: italic;
-  line-height: 0.96;
+  line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  margin: 0 0 1rem;
-}
-
-.titleAccent {
-  color: #ff5c1a;
+  color: #141311;
+  margin: 0 0 0.9rem;
 }
 
 .subtitle {
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.6;
-  color: #a1a1aa;
+  color: #5c5852;
   margin: 0 auto;
-  max-width: 620px;
+  max-width: 560px;
 }
 
-/* SEARCH BOX */
+/* SEARCH */
 .searchSection {
-  max-width: 620px;
-  margin: 0 auto 2.5rem;
+  max-width: 560px;
+  margin: 0 auto 3rem;
   position: relative;
 }
 
@@ -66,17 +54,16 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background: #16161a;
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  border-radius: 16px;
-  padding: 0.95rem 1.2rem;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: #ffffff;
+  border: 1.5px solid rgba(20, 19, 17, 0.16);
+  border-radius: 14px;
+  padding: 0.9rem 1.15rem;
+  box-shadow: 0 6px 24px rgba(20, 19, 17, 0.05);
+  transition: border-color 0.2s ease;
 }
 
 .searchInputWrap:focus-within {
-  border-color: #ff5c1a;
-  box-shadow: 0 0 0 4px rgba(255, 92, 26, 0.16);
+  border-color: #141311;
 }
 
 .searchInput {
@@ -84,19 +71,19 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #ffffff;
-  font-size: 1.05rem;
+  color: #141311;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .searchInput::placeholder {
-  color: #71717a;
+  color: #9b958c;
 }
 
 .clearBtn {
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1ede4;
   border: none;
-  color: #a1a1aa;
+  color: #5c5852;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -107,8 +94,8 @@
 }
 
 .clearBtn:hover {
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  background: #e5dfd3;
+  color: #141311;
 }
 
 .dropdown {
@@ -116,13 +103,13 @@
   top: calc(100% + 8px);
   left: 0;
   right: 0;
-  background: #18181c;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #ffffff;
+  border: 1px solid rgba(20, 19, 17, 0.14);
   border-radius: 14px;
   overflow: hidden;
   z-index: 40;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  max-height: 360px;
+  box-shadow: 0 20px 45px rgba(20, 19, 17, 0.12);
+  max-height: 340px;
   overflow-y: auto;
 }
 
@@ -130,9 +117,9 @@
   width: 100%;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(20, 19, 17, 0.06);
   padding: 0.85rem 1.15rem;
-  color: #ffffff;
+  color: #141311;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -147,107 +134,104 @@
 }
 
 .dropdownItem:hover {
-  background: rgba(255, 92, 26, 0.14);
+  background: #faf7f2;
 }
 
 .dropdownName {
   font-weight: 800;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
 }
 
 .dropdownClub {
   font-size: 0.76rem;
-  color: #a1a1aa;
+  color: #7c766d;
   margin-top: 0.1rem;
 }
 
 .dropdownCount {
   font-family: var(--font-mono, monospace);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: #ff5c1a;
-  background: rgba(255, 92, 26, 0.12);
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
+  color: #c84b28;
   white-space: nowrap;
 }
 
-/* QUICK EXAMPLES */
 .examplesRow {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.9rem;
-  font-size: 0.78rem;
-  color: #71717a;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  font-size: 0.76rem;
+  color: #8c867c;
 }
 
 .exampleBtn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #d4d4d8;
-  font-size: 0.76rem;
+  background: transparent;
+  border: 1px solid rgba(20, 19, 17, 0.14);
+  color: #3f3c37;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 0.3rem 0.7rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .exampleBtn:hover {
-  border-color: #ff5c1a;
-  color: #ffffff;
+  border-color: #141311;
+  color: #141311;
+  background: #ffffff;
 }
 
-/* WORKSPACE: CONTROLS + CARD PREVIEW */
+/* WORKSPACE */
 .workspace {
   display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 2.5rem;
+  grid-template-columns: 320px 1fr;
+  gap: 3rem;
   align-items: start;
-  max-width: 980px;
+  max-width: 920px;
   margin: 0 auto;
 }
 
 .controlsPanel {
-  background: #141418;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 19, 17, 0.1);
+  border-radius: 18px;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  gap: 1.35rem;
 }
 
 .controlGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .controlLabel {
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a1a1aa;
+  color: #8c867c;
 }
 
 .themeGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .themeBtn {
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(20, 19, 17, 0.1);
   border-radius: 12px;
-  padding: 0.65rem 0.45rem;
-  background: #1c1c21;
-  color: #e4e4e7;
+  padding: 0.65rem 0.4rem;
+  background: #faf7f2;
+  color: #3f3c37;
   font-size: 0.74rem;
   font-weight: 700;
   display: flex;
@@ -255,43 +239,44 @@
   align-items: center;
   gap: 0.4rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .themeBtnActive {
-  border-color: #ff5c1a;
-  background: rgba(255, 92, 26, 0.14);
-  color: #ffffff;
+  border-color: #141311;
+  background: #ffffff;
+  color: #141311;
+  box-shadow: 0 3px 10px rgba(20, 19, 17, 0.08);
 }
 
 .swatch {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.25);
+  border: 1.5px solid rgba(20, 19, 17, 0.18);
 }
 
 .formatGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .formatBtn {
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 0.65rem 0.75rem;
-  background: #1c1c21;
-  color: #d4d4d8;
+  border: 1.5px solid rgba(20, 19, 17, 0.1);
+  border-radius: 10px;
+  padding: 0.6rem 0.65rem;
+  background: #faf7f2;
+  color: #5c5852;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .formatBtnActive {
-  border-color: #ff5c1a;
-  background: rgba(255, 92, 26, 0.14);
+  border-color: #141311;
+  background: #141311;
   color: #ffffff;
 }
 
@@ -300,27 +285,27 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  background: #ff5c1a;
+  gap: 0.5rem;
+  background: #141311;
   color: #ffffff;
   border: none;
-  border-radius: 14px;
-  padding: 0.95rem 1.25rem;
-  font-size: 0.92rem;
+  border-radius: 12px;
+  padding: 0.92rem 1.2rem;
+  font-size: 0.86rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.18s ease, background-color 0.18s ease;
 }
 
 .actionBtnPrimary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  background: #ea580c;
+  transform: translateY(-1px);
+  background: #c84b28;
 }
 
 .actionBtnPrimary:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: wait;
 }
 
@@ -329,21 +314,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 14px;
-  padding: 0.85rem 1.25rem;
-  font-size: 0.86rem;
+  gap: 0.5rem;
+  background: #faf7f2;
+  color: #141311;
+  border: 1px solid rgba(20, 19, 17, 0.14);
+  border-radius: 12px;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .actionBtnSecondary:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: #f0ebe0;
+  border-color: rgba(20, 19, 17, 0.3);
 }
 
 .previewColumn {
@@ -353,273 +339,315 @@
 }
 
 /* ===================================================
-   THE EXPORTABLE 2026 WRAPPED CARD (9:16 OR 4:5)
+   EDITORIAL POSTER CARD — ZERO BOXES, ZERO DASHBOARD
    =================================================== */
-.wrappedCard {
+.posterCard {
   width: 390px;
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 26px 26px 22px;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
-  border-radius: 0px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 28px 65px rgba(20, 19, 17, 0.22);
 }
 
 .formatStory {
-  height: 693px; /* Exact 9:16 ratio (390 x 693 -> 1170 x 2079 at 3x!) */
+  height: 693px; /* Exact 9:16 Story */
 }
 
 .formatPost {
-  height: 488px; /* Exact 4:5 ratio */
-  padding: 20px 24px 18px;
+  height: 488px; /* Exact 4:5 Post */
+  padding: 22px 26px 20px;
 }
 
-/* THEME 1: NOIR & ORANGE (RunVaucluse Signature) */
-.themeNoir {
-  background:
-    radial-gradient(circle at 86% 14%, rgba(255, 92, 26, 0.28) 0%, rgba(255, 92, 26, 0.06) 36%, transparent 65%),
-    radial-gradient(circle at 12% 90%, rgba(255, 92, 26, 0.12) 0%, transparent 45%),
-    #0b0b0d;
-  color: #ffffff;
-  --accent: #ff5c1a;
-  --muted: #a1a1aa;
-  --surface: rgba(255, 255, 255, 0.055);
-  --border: rgba(255, 255, 255, 0.12);
+/* THEME 1: PROVENCE PAPIER (Tracksmith / Print Magazine) */
+.themeProvence {
+  background: #f3ede1;
+  color: #141311;
+  --accent: #c84b28;
+  --muted: #6f6a60;
+  --rule: rgba(20, 19, 17, 0.16);
 }
 
-/* THEME 2: OCRE VENTOUX (Provence & Luberon) */
-.themeOcre {
-  background:
-    radial-gradient(circle at 84% 12%, rgba(255, 232, 200, 0.22) 0%, transparent 48%),
-    linear-gradient(160deg, #c85c34 0%, #9c3b1c 62%, #24130d 100%);
-  color: #fffaf2;
-  --accent: #ffd166;
-  --muted: rgba(255, 245, 230, 0.76);
-  --surface: rgba(18, 10, 6, 0.34);
-  --border: rgba(255, 245, 230, 0.2);
+/* THEME 2: CARBONE (Strava / Nike Editorial Dark) */
+.themeCarbone {
+  background: #111112;
+  color: #f6f3ec;
+  --accent: #fc4c02;
+  --muted: #8e8a82;
+  --rule: rgba(246, 243, 236, 0.15);
 }
 
-/* THEME 3: NIGHT TRAIL (Cyber Neon Blue) */
-.themeNeon {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.34) 0%, transparent 45%),
-    radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
-    #060913;
-  color: #f8fafc;
-  --accent: #38bdf8;
-  --muted: #94a3b8;
-  --surface: rgba(56, 189, 248, 0.08);
-  --border: rgba(56, 189, 248, 0.24);
+/* THEME 3: VENTOUX (Tour de France / Maillot Jaune) */
+.themeVentoux {
+  background: #ffcd05;
+  color: #111111;
+  --accent: #111111;
+  --muted: rgba(17, 17, 17, 0.62);
+  --rule: rgba(17, 17, 17, 0.2);
 }
 
-.cardTopBar {
+/* Subtle Mont Ventoux ridge line in background */
+.ridgeSvg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 54px;
+  width: 100%;
+  height: 110px;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.posterInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* TOP MASTHEAD */
+.masthead {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1.5px solid var(--rule);
   font-family: var(--font-mono, monospace);
   font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.cardTopLeft {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.mastheadBrand {
   color: inherit;
-}
-
-.cardDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.cardHeader {
-  margin-top: 14px;
-}
-
-.archetypeBadge {
-  display: inline-block;
-  background: var(--accent);
-  color: #0b0b0d;
-  font-family: var(--font-mono, monospace);
-  font-size: 9.5px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+}
+
+/* RUNNER IDENTITY */
+.identityBlock {
+  margin-top: 18px;
+}
+
+.seasonTag {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  padding: 5px 10px;
-  border-radius: 4px;
-  margin-bottom: 10px;
+  color: var(--accent);
+  margin-bottom: 6px;
 }
 
 .runnerName {
   font-family: var(--font-display, 'Inter', sans-serif);
-  font-size: 30px;
+  font-size: 34px;
   font-weight: 900;
   font-style: italic;
-  line-height: 0.96;
-  letter-spacing: -0.025em;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   margin: 0;
   word-break: break-word;
 }
 
-.runnerClub {
-  margin-top: 6px;
+.runnerMeta {
+  margin-top: 7px;
   font-family: var(--font-mono, monospace);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.statsGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-  margin: 14px 0;
-}
-
-.statTile {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  padding: 11px 12px;
-}
-
-.statTileLabel {
-  font-family: var(--font-mono, monospace);
-  font-size: 8.5px;
-  font-weight: 700;
+  font-size: 9.5px;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 4px;
 }
 
-.statTileVal {
+/* MONUMENTAL HERO NUMBER (No boxes!) */
+.heroMetric {
+  margin: 22px 0 18px;
+  padding: 18px 0;
+  border-top: 1.5px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.heroBig {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: 86px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: var(--accent);
+}
+
+.heroBigUnit {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.secondaryMetrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: right;
+}
+
+.secMetricVal {
   font-family: var(--font-display, 'Inter', sans-serif);
   font-size: 24px;
   font-weight: 900;
   font-style: italic;
-  line-height: 1;
+  line-height: 0.95;
 }
 
-.statTileSub {
-  font-size: 9.5px;
+.secMetricLbl {
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
-.racesBox {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 12px 13px;
+/* EDITORIAL RACE LIST (Pure typography, no boxed container) */
+.raceListBlock {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.racesBoxTitle {
-  font-family: var(--font-mono, monospace);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.raceRow {
+.raceListHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 11px;
-  padding-bottom: 6px;
-  border-bottom: 1px dashed var(--border);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
 }
 
-.raceRow:last-child {
+.raceLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.raceLine:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
-.raceRowName {
-  font-weight: 700;
+.raceLineLeft {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.raceLineName {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 210px;
+  max-width: 225px;
 }
 
-.raceRowMeta {
+.raceLineDist {
   font-family: var(--font-mono, monospace);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.raceLineRight {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 800;
   color: var(--accent);
   white-space: nowrap;
 }
 
+/* FOOTER */
 .cardFooter {
   padding-top: 12px;
-  border-top: 1px solid var(--border);
+  border-top: 1.5px solid var(--rule);
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono, monospace);
   font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.cardFooterMuted {
   color: var(--muted);
 }
 
-.cardFooterCta {
-  color: var(--accent);
+/* COMPACT 4:5 POST MODE */
+.formatPost .identityBlock {
+  margin-top: 10px;
 }
 
-/* POST 4:5 compact adjustments */
 .formatPost .runnerName {
-  font-size: 25px;
+  font-size: 27px;
 }
 
-.formatPost .statsGrid {
-  margin: 10px 0;
+.formatPost .heroMetric {
+  margin: 12px 0 12px;
+  padding: 12px 0;
 }
 
-.formatPost .statTile {
-  padding: 8px 10px;
+.formatPost .heroBig {
+  font-size: 66px;
 }
 
-.formatPost .statTileVal {
+.formatPost .secMetricVal {
   font-size: 20px;
 }
 
-.formatPost .racesBox {
-  padding: 9px 11px;
+.formatPost .raceListBlock {
   gap: 5px;
+}
+
+.formatPost .raceLine {
+  padding-bottom: 5px;
 }
 
 @media (max-width: 860px) {
   .workspace {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
   .previewColumn {
     order: -1;
   }
 
-  .wrappedCard {
+  .posterCard {
     width: min(360px, 100%);
   }
 
