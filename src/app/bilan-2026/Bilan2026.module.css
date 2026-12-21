@@ -1,0 +1,629 @@
+.page {
+  min-height: 100vh;
+  background: #0c0c0e;
+  color: #ffffff;
+  padding-top: 102px;
+  padding-bottom: 5rem;
+  background-image:
+    radial-gradient(circle at 82% 10%, rgba(255, 92, 26, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 12% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 45%);
+}
+
+.hero {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 2.5rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff5c1a;
+  background: rgba(255, 92, 26, 0.12);
+  border: 1px solid rgba(255, 92, 26, 0.35);
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+.titleAccent {
+  color: #ff5c1a;
+}
+
+.subtitle {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #a1a1aa;
+  margin: 0 auto;
+  max-width: 620px;
+}
+
+/* SEARCH BOX */
+.searchSection {
+  max-width: 620px;
+  margin: 0 auto 2.5rem;
+  position: relative;
+}
+
+.searchInputWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #16161a;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 0.95rem 1.2rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchInputWrap:focus-within {
+  border-color: #ff5c1a;
+  box-shadow: 0 0 0 4px rgba(255, 92, 26, 0.16);
+}
+
+.searchInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.searchInput::placeholder {
+  color: #71717a;
+}
+
+.clearBtn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #a1a1aa;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.clearBtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #18181c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 40;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.dropdownItem {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.85rem 1.15rem;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dropdownItem:last-child {
+  border-bottom: none;
+}
+
+.dropdownItem:hover {
+  background: rgba(255, 92, 26, 0.14);
+}
+
+.dropdownName {
+  font-weight: 800;
+  font-size: 0.96rem;
+}
+
+.dropdownClub {
+  font-size: 0.76rem;
+  color: #a1a1aa;
+  margin-top: 0.1rem;
+}
+
+.dropdownCount {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ff5c1a;
+  background: rgba(255, 92, 26, 0.12);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* QUICK EXAMPLES */
+.examplesRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  color: #71717a;
+}
+
+.exampleBtn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d4d4d8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.exampleBtn:hover {
+  border-color: #ff5c1a;
+  color: #ffffff;
+}
+
+/* WORKSPACE: CONTROLS + CARD PREVIEW */
+.workspace {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.controlsPanel {
+  background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.controlLabel {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+.themeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.themeBtn {
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.65rem 0.45rem;
+  background: #1c1c21;
+  color: #e4e4e7;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.themeBtnActive {
+  border-color: #ff5c1a;
+  background: rgba(255, 92, 26, 0.14);
+  color: #ffffff;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.formatGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.formatBtn {
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  background: #1c1c21;
+  color: #d4d4d8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.formatBtnActive {
+  border-color: #ff5c1a;
+  background: rgba(255, 92, 26, 0.14);
+  color: #ffffff;
+}
+
+.actionBtnPrimary {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: #ff5c1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 0.95rem 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.actionBtnPrimary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #ea580c;
+}
+
+.actionBtnPrimary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.actionBtnSecondary {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.actionBtnSecondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.previewColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===================================================
+   THE EXPORTABLE 2026 WRAPPED CARD (9:16 OR 4:5)
+   =================================================== */
+.wrappedCard {
+  width: 390px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 26px 22px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  border-radius: 0px;
+}
+
+.formatStory {
+  height: 693px; /* Exact 9:16 ratio (390 x 693 -> 1170 x 2079 at 3x!) */
+}
+
+.formatPost {
+  height: 488px; /* Exact 4:5 ratio */
+  padding: 20px 24px 18px;
+}
+
+/* THEME 1: NOIR & ORANGE (RunVaucluse Signature) */
+.themeNoir {
+  background:
+    radial-gradient(circle at 86% 14%, rgba(255, 92, 26, 0.28) 0%, rgba(255, 92, 26, 0.06) 36%, transparent 65%),
+    radial-gradient(circle at 12% 90%, rgba(255, 92, 26, 0.12) 0%, transparent 45%),
+    #0b0b0d;
+  color: #ffffff;
+  --accent: #ff5c1a;
+  --muted: #a1a1aa;
+  --surface: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+/* THEME 2: OCRE VENTOUX (Provence & Luberon) */
+.themeOcre {
+  background:
+    radial-gradient(circle at 84% 12%, rgba(255, 232, 200, 0.22) 0%, transparent 48%),
+    linear-gradient(160deg, #c85c34 0%, #9c3b1c 62%, #24130d 100%);
+  color: #fffaf2;
+  --accent: #ffd166;
+  --muted: rgba(255, 245, 230, 0.76);
+  --surface: rgba(18, 10, 6, 0.34);
+  --border: rgba(255, 245, 230, 0.2);
+}
+
+/* THEME 3: NIGHT TRAIL (Cyber Neon Blue) */
+.themeNeon {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
+    #060913;
+  color: #f8fafc;
+  --accent: #38bdf8;
+  --muted: #94a3b8;
+  --surface: rgba(56, 189, 248, 0.08);
+  --border: rgba(56, 189, 248, 0.24);
+}
+
+.cardTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cardTopLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+}
+
+.cardDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cardHeader {
+  margin-top: 14px;
+}
+
+.archetypeBadge {
+  display: inline-block;
+  background: var(--accent);
+  color: #0b0b0d;
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.runnerName {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: 30px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0;
+  word-break: break-word;
+}
+
+.runnerClub {
+  margin-top: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 14px 0;
+}
+
+.statTile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 11px 12px;
+}
+
+.statTileLabel {
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.statTileVal {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+}
+
+.statTileSub {
+  font-size: 9.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.racesBox {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.racesBoxTitle {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.raceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.raceRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.raceRowName {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+
+.raceRowMeta {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.cardFooter {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cardFooterCta {
+  color: var(--accent);
+}
+
+/* POST 4:5 compact adjustments */
+.formatPost .runnerName {
+  font-size: 25px;
+}
+
+.formatPost .statsGrid {
+  margin: 10px 0;
+}
+
+.formatPost .statTile {
+  padding: 8px 10px;
+}
+
+.formatPost .statTileVal {
+  font-size: 20px;
+}
+
+.formatPost .racesBox {
+  padding: 9px 11px;
+  gap: 5px;
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .previewColumn {
+    order: -1;
+  }
+
+  .wrappedCard {
+    width: min(360px, 100%);
+  }
+
+  .formatStory {
+    height: 640px;
+  }
+}

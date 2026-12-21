@@ -53,6 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/bilan-2026/`,
+      lastModified: today,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/explorer/`,
       lastModified: baselineDate,
       changeFrequency: 'weekly',

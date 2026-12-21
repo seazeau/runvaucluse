@@ -9,6 +9,7 @@ import NutripurePartnerCard from '@/components/NutripurePartnerCard';
 import BlackFridayTop4Banner from '@/components/BlackFridayTop4Banner';
 import ShoeFinder from '@/components/ShoeFinder';
 import RunPassionMediaBanner from '@/components/RunPassionMediaBanner';
+import Bilan2026Banner from '@/components/Bilan2026Banner';
 import { Race } from '@/lib/types';
 import styles from './page.module.css';
 import { Plus, AlertCircle, Calendar, Mountain, Timer } from 'lucide-react';
@@ -38,6 +39,7 @@ export default async function Home() {
       {/* FULL CALENDAR SECTION */}
       <section id="calendrier" className={styles.calendarSection}>
         <div className="container">
+          <Bilan2026Banner />
           <BlackFridayTop4Banner />
           <NutripurePartnerCard />
           <header className={styles.sectionHeader}>
