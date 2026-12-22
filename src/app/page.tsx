@@ -6,8 +6,6 @@ import FAQSection from '@/components/FAQSection';
 import AboutSection from '@/components/AboutSection';
 import SEOSection from '@/components/SEOSection';
 import NutripurePartnerCard from '@/components/NutripurePartnerCard';
-import BlackFridayTop4Banner from '@/components/BlackFridayTop4Banner';
-import ShoeFinder from '@/components/ShoeFinder';
 import RunPassionMediaBanner from '@/components/RunPassionMediaBanner';
 import { Race } from '@/lib/types';
 import styles from './page.module.css';
@@ -38,7 +36,6 @@ export default async function Home() {
       {/* FULL CALENDAR SECTION */}
       <section id="calendrier" className={styles.calendarSection}>
         <div className="container">
-          <BlackFridayTop4Banner />
           <NutripurePartnerCard />
           <header className={styles.sectionHeader}>
             <div className={styles.headerTitleGroup}>
@@ -62,10 +59,6 @@ export default async function Home() {
           </header>
           
           <RaceList initialRaces={racesData as Race[]} />
-
-          <div style={{ marginTop: '3.5rem' }}>
-            <ShoeFinder startInWizardMode={true} raceSlug="homepage_scanner" />
-          </div>
 
           <RunPassionMediaBanner />
         </div>

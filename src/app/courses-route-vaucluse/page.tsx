@@ -136,9 +136,6 @@ export default function CoursesRouteVauclusePage() {
             <Link href="/records/" className={styles.hubLink}>
               <Award size={14} /> Records &amp; Bilans 84
             </Link>
-            <Link href="/shoe-finder/" className={styles.hubLink}>
-              Trouver mes chaussures route / carbone <ArrowRight size={14} />
-            </Link>
             <Link href="/resultats/" className={styles.hubLink}>
               <Trophy size={14} /> Résultats officiels
             </Link>

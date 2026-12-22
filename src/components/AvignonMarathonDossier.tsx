@@ -1070,7 +1070,7 @@ export default function AvignonMarathonDossier() {
           </div>
       </div>
 
-      {/* 7. TAB CONTENT: ÉQUIPEMENT & MATÉRIEL TOP4RUNNING (Mounted in DOM for SEO indexing) */}
+      {/* 7. TAB CONTENT: ÉQUIPEMENT & MATÉRIEL (Mounted in DOM for SEO indexing) */}
       <div className={styles.gearSection} style={{ display: activeTab === 'equipement' ? 'block' : 'none' }}>
           <div className={styles.sectionHeader}>
             <ShoppingBag size={24} color="#111417" />
@@ -1089,14 +1089,6 @@ export default function AvignonMarathonDossier() {
                 Maximisez votre retour d&apos;énergie et préservez vos fibres musculaires sur le bitume roulant de la Barthelasse : 
                 Nike Alphafly 3, Vaporfly 3, Adidas Adizero Adios Pro 3, Asics Metaspeed Sky Paris, Saucony Endorphin Pro 4.
               </p>
-              <a
-                href="https://top4running.fr/c/running-chaussures?a_box=sc3esau3"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.affiliateBtn}
-              >
-                Voir les modèles carbone Top4Running <ExternalLink size={14} />
-              </a>
             </div>
 
             <div className={styles.gearCard}>
@@ -1105,14 +1097,6 @@ export default function AvignonMarathonDossier() {
                 L&apos;organisation recommande une <strong>flasque souple de 250ml (semi) ou 500ml (marathon)</strong>. 
                 Une ceinture porte-bidon fine vous évitera la cohue aux tables de ravitaillement et permettra de boire régulièrement.
               </p>
-              <a
-                href="https://top4running.fr/c/accessoires-running?a_box=sc3esau3"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.affiliateBtn}
-              >
-                Ceintures & Flasques Top4Running <ExternalLink size={14} />
-              </a>
             </div>
 
             <div className={styles.gearCard}>

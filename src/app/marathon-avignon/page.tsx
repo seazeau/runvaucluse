@@ -19,7 +19,6 @@ export const metadata: Metadata = {
     "parcours marathon avignon",
     "guide coureur marathon avignon",
     "course sur route vaucluse",
-    "top4running marathon avignon",
     "runvaucluse",
     "vincent buisson coach"
   ],

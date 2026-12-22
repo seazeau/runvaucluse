@@ -82,12 +82,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.85,
     },
-    {
-      url: `${baseUrl}/shoe-finder/`,
-      lastModified: new Date('2026-11-19'),
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
     ...raceUrls,
     ...explorerUrls,
     ...resultsUrls,

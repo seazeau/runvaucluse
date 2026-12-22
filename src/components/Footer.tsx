@@ -60,7 +60,6 @@ export default function Footer() {
               <li><Link href="/trail-vaucluse/"><ChevronRight size={12} /> Calendrier Trail Vaucluse</Link></li>
               <li><Link href="/courses-route-vaucluse/"><ChevronRight size={12} /> Courses sur Route (10 km / Semi)</Link></li>
               <li><Link href="/explorer/"><ChevronRight size={12} /> Itinéraires &amp; GPX Vaucluse</Link></li>
-              <li><Link href="/shoe-finder/"><ChevronRight size={12} /> Shoe Finder Running &amp; Trail</Link></li>
               <li><Link href="/race/marathon-davignon-avignon/"><ChevronRight size={12} /> Marathon d&apos;Avignon 2027</Link></li>
             </ul>
           </div>
@@ -82,11 +81,6 @@ export default function Footer() {
               <li>
                 <a href="https://runpassion.fr/gamme-nike-running-2026-guide-complet" target="_blank" rel="noopener">
                   Guide Chaussures Nike Running 2026 <ExternalLink size={12} />
-                </a>
-              </li>
-              <li>
-                <a href="https://top4running.fr/?a_box=sc3esau3" target="_blank" rel="noopener noreferrer" className={styles.affiliateLink}>
-                  Boutique Top4Running <ExternalLink size={12} />
                 </a>
               </li>
               <li>

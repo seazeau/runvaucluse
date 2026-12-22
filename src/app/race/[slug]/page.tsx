@@ -9,10 +9,7 @@ import StructuredData from '@/components/StructuredData';
 import CyberCardGenerator from '@/components/CyberCardGenerator';
 import TerroirsMarathonDossier from '@/components/TerroirsMarathonDossier';
 import NutripurePartnerCard from '@/components/NutripurePartnerCard';
-import BlackFridayTop4Banner from '@/components/BlackFridayTop4Banner';
-import ShoeFinder from '@/components/ShoeFinder';
 import TrackedRegistrationLink from '@/components/TrackedRegistrationLink';
-import RaceShoeQuickPick from '@/components/RaceShoeQuickPick';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -414,15 +411,6 @@ export default async function RaceDetailPage({ params }: { params: Promise<{ slu
                 {!race.is_cancelled && <CyberCardGenerator race={race} />}
               </div>
 
-              {!race.is_cancelled && (
-                <RaceShoeQuickPick
-                  raceSlug={race.slug}
-                  raceName={race.name}
-                  raceType={race.type}
-                  raceDistances={race.distances}
-                />
-              )}
-
               <div className={styles.socialRow}>
                 {race.website && (
                   <a href={race.website} target="_blank" rel="noopener noreferrer" className={styles.socialLink} title="Site Officiel">
@@ -516,16 +504,7 @@ export default async function RaceDetailPage({ params }: { params: Promise<{ slu
             </div>
           </section>
 
-          <BlackFridayTop4Banner />
-
           <NutripurePartnerCard />
-
-          <ShoeFinder
-            raceName={race.name}
-            raceType={race.type}
-            raceDistances={race.distances}
-            raceSlug={race.slug}
-          />
 
           <div className={styles.mapContainer}>
             <div className={styles.mapHeader}>

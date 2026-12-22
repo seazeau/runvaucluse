@@ -136,9 +136,6 @@ export default function TrailVauclusePage() {
             <Link href="/explorer/" className={styles.hubLink}>
               <Compass size={14} /> Traces GPX Trail du 84
             </Link>
-            <Link href="/shoe-finder/" className={styles.hubLink}>
-              Trouver mes chaussures de trail <ArrowRight size={14} />
-            </Link>
             <Link href="/resultats/" className={styles.hubLink}>
               <Trophy size={14} /> Résultats officiels
             </Link>
