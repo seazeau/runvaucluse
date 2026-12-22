@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Pause, Play, RotateCcw, Film, Download, Maximize2, Search } from 'lucide-react';
+import { X, Pause, Play, RotateCcw, Download, Maximize2, Search } from 'lucide-react';
 import styles from './WrappedStoryPlayer.module.css';
 
 interface RaceEntry {
@@ -69,6 +69,7 @@ export default function WrappedStoryPlayer({
   const [progress, setProgress] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
   const [recordPct, setRecordPct] = useState(0);
+  const [shareHint, setShareHint] = useState<string | null>(null);
 
   const active = inline || isOpen;
 
@@ -150,8 +151,8 @@ export default function WrappedStoryPlayer({
     setPaused(false);
   };
 
-  // Client-side Canvas + MediaRecorder video export (100% static, no server!)
-  const exportVideo = useCallback(async () => {
+  // Client-side Canvas + MediaRecorder video export & direct Instagram Story share
+  const exportVideo = useCallback(async (mode: 'share' | 'download' = 'share') => {
     if (typeof window === 'undefined' || typeof MediaRecorder === 'undefined') {
       onDownloadPng?.();
       return;
@@ -445,12 +446,37 @@ export default function WrappedStoryPlayer({
       recorder.stop();
       const blob = await donePromise;
       const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+      const fileName = `runvaucluse-wrapped-2026-${runnerSlug}.${ext}`;
+
+      if (mode === 'share' && navigator.share && navigator.canShare) {
+        try {
+          const file = new File([blob], fileName, { type: mimeType.split(';')[0] });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: `Mon Wrapped 2026 RunVaucluse — ${runnerName}`,
+              text: `${totalRaces} courses et ${totalKm} km dans le Vaucluse en 2026 ! @runvaucluse.fr #RunVaucluse`,
+            });
+            return;
+          }
+        } catch (shareErr) {
+          // If user dismissed share sheet, do not force a download
+          if (shareErr instanceof Error && shareErr.name === 'AbortError') {
+            return;
+          }
+        }
+      }
+
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `runvaucluse-wrapped-2026-${runnerSlug}.${ext}`;
+      a.download = fileName;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
+      if (mode === 'share') {
+        setShareHint('VIDÉO PRÊTE POUR INSTA ✓');
+        setTimeout(() => setShareHint(null), 3500);
+      }
     } catch (err) {
       console.error('Video export failed:', err);
       onDownloadPng?.();
@@ -731,24 +757,30 @@ export default function WrappedStoryPlayer({
               <button
                 type="button"
                 className={styles.videoBtn}
-                onClick={exportVideo}
+                onClick={() => exportVideo('share')}
                 disabled={isRecording}
               >
-                <Film size={15} />
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
                 <span>
-                  {isRecording ? `EXPORT VIDÉO ${recordPct}%...` : 'TÉLÉCHARGER LA VIDÉO'}
+                  {isRecording
+                    ? `PRÉPARATION STORY ${recordPct}%...`
+                    : shareHint || 'PARTAGER EN STORY INSTA'}
                 </span>
               </button>
-              {onDownloadPng && (
-                <button
-                  type="button"
-                  className={styles.replayBtn}
-                  onClick={onDownloadPng}
-                  title="Télécharger l'affiche PNG"
-                >
-                  <Download size={15} />
-                </button>
-              )}
+              <button
+                type="button"
+                className={styles.replayBtn}
+                onClick={() => exportVideo('download')}
+                disabled={isRecording}
+                title="Télécharger la vidéo"
+                aria-label="Télécharger la vidéo"
+              >
+                <Download size={15} />
+              </button>
             </>
           )}
           <button type="button" className={styles.replayBtn} onClick={replay} title="Rejouer">
