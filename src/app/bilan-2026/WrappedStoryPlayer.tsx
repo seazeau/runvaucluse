@@ -230,32 +230,29 @@ export default function WrappedStoryPlayer({
     setPaused(true);
     setRecordPct(0);
 
+    let mountedCanvas: HTMLCanvasElement | null = null;
     try {
       const W = 720;
       const H = 1280;
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
+      // Attach invisibly to DOM so iOS Safari / Android Chrome never throttle captureStream()
+      canvas.style.position = 'fixed';
+      canvas.style.top = '0';
+      canvas.style.left = '0';
+      canvas.style.width = '1px';
+      canvas.style.height = '1px';
+      canvas.style.opacity = '0.01';
+      canvas.style.pointerEvents = 'none';
+      canvas.style.zIndex = '-1';
+      document.body.appendChild(canvas);
+      mountedCanvas = canvas;
+
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('No 2d context');
 
-      const stream = canvas.captureStream(30);
-      const recorder = new MediaRecorder(stream, {
-        mimeType,
-        videoBitsPerSecond: 4_500_000,
-      });
-      const chunks: BlobPart[] = [];
-      recorder.ondataavailable = (ev) => {
-        if (ev.data.size > 0) chunks.push(ev.data);
-      };
-
-      const donePromise = new Promise<Blob>((resolve) => {
-        recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
-      });
-
-      recorder.start(100);
-
-      const secPerSlide = 2.6;
+      const secPerSlide = 2.4;
       const totalSec = SLIDE_COUNT * secPerSlide;
 
       const drawFittedText = (
@@ -475,6 +472,27 @@ export default function WrappedStoryPlayer({
         ctx.fillText(cta, W - pad - ctx.measureText(cta).width, H - 56);
       };
 
+      // Paint frame 0 before starting MediaRecorder so the stream starts with a valid keyframe
+      drawFrame(0);
+
+      const stream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(stream, {
+        mimeType,
+        videoBitsPerSecond: 2_500_000,
+      });
+      const chunks: BlobPart[] = [];
+      recorder.ondataavailable = (ev) => {
+        if (ev.data.size > 0) chunks.push(ev.data);
+      };
+
+      const donePromise = new Promise<Blob>((resolve) => {
+        recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType.split(';')[0] }));
+      });
+
+      // No timeslice argument: produces a single contiguous MP4/WebM container
+      // so Instagram Stories reads the full 12s duration instead of looping early
+      recorder.start();
+
       // Drive recording with requestAnimationFrame + real clock for smooth playback
       await new Promise<void>((resolve) => {
         const startTs = performance.now();
@@ -484,7 +502,7 @@ export default function WrappedStoryPlayer({
           if (elapsedSec >= totalSec) {
             drawFrame(totalSec - 0.001);
             setRecordPct(100);
-            resolve();
+            setTimeout(resolve, 120);
             return;
           }
           drawFrame(elapsedSec);
@@ -499,6 +517,7 @@ export default function WrappedStoryPlayer({
       });
 
       recorder.stop();
+      stream.getTracks().forEach((tr) => tr.stop());
       const blob = await donePromise;
       const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
       const fileName = `runvaucluse-wrapped-2026-${runnerSlug}.${ext}`;
@@ -522,6 +541,9 @@ export default function WrappedStoryPlayer({
       console.error('Video export failed:', err);
       onDownloadPng?.();
     } finally {
+      if (mountedCanvas && mountedCanvas.parentNode) {
+        mountedCanvas.parentNode.removeChild(mountedCanvas);
+      }
       setIsRecording(false);
       setRecordPct(0);
     }
