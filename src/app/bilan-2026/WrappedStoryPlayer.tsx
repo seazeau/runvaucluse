@@ -36,8 +36,8 @@ interface WrappedStoryPlayerProps {
   topRaces: RaceEntry[];
 }
 
-const SLIDE_COUNT = 5;
-const SLIDE_DURATION_MS = 3800;
+const SLIDE_COUNT = 6;
+const SLIDE_DURATION_MS = 3500;
 
 function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
@@ -252,7 +252,7 @@ export default function WrappedStoryPlayer({
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('No 2d context');
 
-      const secPerSlide = 2.4;
+      const secPerSlide = 2.2;
       const totalSec = SLIDE_COUNT * secPerSlide;
 
       const drawFittedText = (
@@ -306,11 +306,17 @@ export default function WrappedStoryPlayer({
           ctx.fillStyle = '#ffcd05';
         } else if (sIdx === 3) {
           ctx.fillStyle = '#f3ede1';
-        } else {
+        } else if (sIdx === 4) {
           const g = ctx.createLinearGradient(0, 0, W, H);
           g.addColorStop(0, '#161513');
           g.addColorStop(0.65, '#241913');
           g.addColorStop(1, '#c84b28');
+          ctx.fillStyle = g;
+        } else {
+          const g = ctx.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#111112');
+          g.addColorStop(0.65, '#1c1917');
+          g.addColorStop(1, '#2b140d');
           ctx.fillStyle = g;
         }
         ctx.fillRect(0, 0, W, H);
@@ -430,7 +436,7 @@ export default function WrappedStoryPlayer({
             ctx.fillRect(pad, y + 54, maxW, 2);
           });
           ctx.globalAlpha = ease;
-        } else {
+        } else if (sIdx === 4) {
           ctx.fillStyle = '#ff9c75';
           ctx.font = '700 21px monospace';
           ctx.fillText('BILAN OFFICIEL 2026', pad, 280 + yShift);
@@ -460,6 +466,45 @@ export default function WrappedStoryPlayer({
             ctx.fillStyle = 'rgba(255,255,255,0.12)';
             ctx.fillRect(pad, y + 32, maxW, 1.5);
           });
+        } else {
+          ctx.fillStyle = '#fc4c02';
+          ctx.font = '700 22px monospace';
+          ctx.fillText('À TON TOUR  •  VAUCLUSE (84)', pad, 410 + yShift);
+
+          ctx.fillStyle = '#ffffff';
+          drawFittedText('RETROUVE TOUTES', pad, 495 + yShift, maxW, 'italic 900', 58, 36);
+          drawFittedText('TES STATS ET TON', pad, 565 + yShift, maxW, 'italic 900', 58, 36);
+          ctx.fillStyle = '#ffcd05';
+          drawFittedText('WRAPPED 2026', pad, 635 + yShift, maxW, 'italic 900', 64, 38);
+
+          // Yellow Ventoux URL pill
+          const pillY = 690 + yShift;
+          const pillH = 82;
+          ctx.fillStyle = '#ffcd05';
+          ctx.fillRect(pad, pillY, maxW, pillH);
+
+          ctx.fillStyle = '#111111';
+          drawFittedText(
+            'RUNVAUCLUSE.FR/BILAN-2026',
+            pad + 24,
+            pillY + 51,
+            maxW - 48,
+            '900',
+            32,
+            20,
+            'monospace'
+          );
+
+          ctx.fillStyle = 'rgba(255,255,255,0.72)';
+          drawFittedText(
+            `${totalRunnersCount.toLocaleString('fr-FR')} coureurs du 84 disponibles · @runvaucluse.fr`,
+            pad,
+            pillY + 132,
+            maxW,
+            '600',
+            22,
+            16
+          );
         }
 
         // Footer
@@ -800,6 +845,31 @@ export default function WrappedStoryPlayer({
               </div>
               <p className={styles.subText} style={{ fontSize: '13px', opacity: 0.72 }}>
                 Partage ta vidéo ou ton affiche en Story en taguant @runvaucluse.fr !
+              </p>
+            </motion.div>
+          )}
+
+          {slide === 5 && (
+            <motion.div
+              key="s5"
+              className={`${styles.slide} ${styles.slideCta}`}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.35 }}
+            >
+              <div className={styles.kicker} style={{ color: '#fc4c02' }}>
+                À TON TOUR • VAUCLUSE (84)
+              </div>
+              <h2 className={styles.bigDisplay}>
+                RETROUVE TOUTES TES STATS ET TON{' '}
+                <span style={{ color: '#ffcd05' }}>WRAPPED 2026</span>
+              </h2>
+              <div className={styles.ctaUrlBox}>
+                runvaucluse.fr/bilan-2026
+              </div>
+              <p className={styles.subText} style={{ fontSize: '13.5px', opacity: 0.76 }}>
+                {totalRunnersCount.toLocaleString('fr-FR')} coureurs du Vaucluse déjà disponibles · Tag <strong>@runvaucluse.fr</strong>
               </p>
             </motion.div>
           )}
