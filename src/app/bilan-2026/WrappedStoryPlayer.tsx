@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Pause, Play, RotateCcw, Film, Download } from 'lucide-react';
+import { X, Pause, Play, RotateCcw, Film, Download, Maximize2, Search } from 'lucide-react';
 import styles from './WrappedStoryPlayer.module.css';
 
 interface RaceEntry {
@@ -15,9 +15,13 @@ interface RaceEntry {
 }
 
 interface WrappedStoryPlayerProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onDownloadPng: () => void;
+  isOpen?: boolean;
+  inline?: boolean;
+  isDemo?: boolean;
+  onClose?: () => void;
+  onExpand?: () => void;
+  onFocusSearch?: () => void;
+  onDownloadPng?: () => void;
   runnerName: string;
   runnerSlug: string;
   club?: string;
@@ -40,8 +44,12 @@ function easeOutCubic(t: number): number {
 }
 
 export default function WrappedStoryPlayer({
-  isOpen,
+  isOpen = true,
+  inline = false,
+  isDemo = false,
   onClose,
+  onExpand,
+  onFocusSearch,
   onDownloadPng,
   runnerName,
   runnerSlug,
@@ -62,18 +70,20 @@ export default function WrappedStoryPlayer({
   const [isRecording, setIsRecording] = useState(false);
   const [recordPct, setRecordPct] = useState(0);
 
-  // Reset when opened
+  const active = inline || isOpen;
+
+  // Reset when opened or runner changes
   useEffect(() => {
-    if (isOpen) {
+    if (active) {
       setSlide(0);
       setPaused(false);
       setProgress(0);
     }
-  }, [isOpen, runnerSlug]);
+  }, [active, runnerSlug]);
 
   // Auto-advance timer like Spotify Wrapped / Instagram Stories
   useEffect(() => {
-    if (!isOpen || paused || isRecording) return;
+    if (!active || paused || isRecording) return;
     const stepMs = 40;
     const timer = setInterval(() => {
       setProgress((prev) => {
@@ -83,6 +93,10 @@ export default function WrappedStoryPlayer({
             setSlide((s) => s + 1);
             return 0;
           }
+          if (inline) {
+            setSlide(0);
+            return 0;
+          }
           setPaused(true);
           return 1;
         }
@@ -90,13 +104,13 @@ export default function WrappedStoryPlayer({
       });
     }, stepMs);
     return () => clearInterval(timer);
-  }, [isOpen, paused, slide, isRecording]);
+  }, [active, paused, slide, isRecording, inline]);
 
-  // Keyboard navigation
+  // Keyboard navigation (modal only so we never hijack typing in the search bar)
   useEffect(() => {
-    if (!isOpen) return;
+    if (inline || !isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && onClose) onClose();
       if (e.key === 'ArrowRight') {
         setSlide((s) => Math.min(SLIDE_COUNT - 1, s + 1));
         setProgress(0);
@@ -112,7 +126,7 @@ export default function WrappedStoryPlayer({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isOpen, onClose]);
+  }, [inline, isOpen, onClose]);
 
   const goNext = () => {
     if (slide < SLIDE_COUNT - 1) {
@@ -139,7 +153,7 @@ export default function WrappedStoryPlayer({
   // Client-side Canvas + MediaRecorder video export (100% static, no server!)
   const exportVideo = useCallback(async () => {
     if (typeof window === 'undefined' || typeof MediaRecorder === 'undefined') {
-      onDownloadPng();
+      onDownloadPng?.();
       return;
     }
 
@@ -152,7 +166,7 @@ export default function WrappedStoryPlayer({
     ];
     const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m));
     if (!mimeType) {
-      onDownloadPng();
+      onDownloadPng?.();
       return;
     }
 
@@ -391,7 +405,7 @@ export default function WrappedStoryPlayer({
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     } catch (err) {
       console.error('Video export failed:', err);
-      onDownloadPng();
+      onDownloadPng?.();
     } finally {
       setIsRecording(false);
       setRecordPct(0);
@@ -411,11 +425,13 @@ export default function WrappedStoryPlayer({
     onDownloadPng,
   ]);
 
-  if (!isOpen) return null;
+  if (!active) return null;
 
-  return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.phoneFrame} onClick={(e) => e.stopPropagation()}>
+  const playerContent = (
+    <div
+      className={inline ? styles.phoneFrameInline : styles.phoneFrame}
+      onClick={(e) => e.stopPropagation()}
+    >
         {/* Progress bars */}
         <div className={styles.progressBarRow}>
           {Array.from({ length: SLIDE_COUNT }).map((_, i) => (
@@ -432,7 +448,9 @@ export default function WrappedStoryPlayer({
 
         {/* Top controls */}
         <div className={styles.topControls}>
-          <span className={styles.brandPill}>RUNVAUCLUSE WRAPPED 2026</span>
+          <span className={styles.brandPill}>
+            {isDemo ? 'APERÇU WRAPPED 2026' : 'RUNVAUCLUSE WRAPPED 2026'}
+          </span>
           <div className={styles.iconRow}>
             <button
               type="button"
@@ -442,9 +460,22 @@ export default function WrappedStoryPlayer({
             >
               {paused ? <Play size={15} /> : <Pause size={15} />}
             </button>
-            <button type="button" className={styles.ctrlBtn} onClick={onClose} aria-label="Fermer">
-              <X size={16} />
-            </button>
+            {inline && onExpand && (
+              <button
+                type="button"
+                className={styles.ctrlBtn}
+                onClick={onExpand}
+                aria-label="Plein écran"
+                title="Plein écran"
+              >
+                <Maximize2 size={14} />
+              </button>
+            )}
+            {!inline && onClose && (
+              <button type="button" className={styles.ctrlBtn} onClick={onClose} aria-label="Fermer">
+                <X size={16} />
+              </button>
+            )}
           </div>
         </div>
 
@@ -638,25 +669,52 @@ export default function WrappedStoryPlayer({
 
         {/* Bottom action bar */}
         <div className={styles.bottomBar}>
-          <button
-            type="button"
-            className={styles.videoBtn}
-            onClick={exportVideo}
-            disabled={isRecording}
-          >
-            <Film size={15} />
-            <span>
-              {isRecording ? `EXPORT VIDÉO ${recordPct}%...` : 'TÉLÉCHARGER LA VIDÉO'}
-            </span>
-          </button>
-          <button type="button" className={styles.replayBtn} onClick={onDownloadPng} title="Télécharger l'affiche PNG">
-            <Download size={15} />
-          </button>
+          {isDemo ? (
+            <button
+              type="button"
+              className={styles.videoBtn}
+              onClick={onFocusSearch}
+            >
+              <Search size={15} />
+              <span>TAPE TON NOM POUR LE TIEN</span>
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                className={styles.videoBtn}
+                onClick={exportVideo}
+                disabled={isRecording}
+              >
+                <Film size={15} />
+                <span>
+                  {isRecording ? `EXPORT VIDÉO ${recordPct}%...` : 'TÉLÉCHARGER LA VIDÉO'}
+                </span>
+              </button>
+              {onDownloadPng && (
+                <button
+                  type="button"
+                  className={styles.replayBtn}
+                  onClick={onDownloadPng}
+                  title="Télécharger l'affiche PNG"
+                >
+                  <Download size={15} />
+                </button>
+              )}
+            </>
+          )}
           <button type="button" className={styles.replayBtn} onClick={replay} title="Rejouer">
             <RotateCcw size={15} />
           </button>
         </div>
       </div>
+  );
+
+  if (inline) return playerContent;
+
+  return (
+    <div className={styles.overlay} onClick={onClose}>
+      {playerContent}
     </div>
   );
 }

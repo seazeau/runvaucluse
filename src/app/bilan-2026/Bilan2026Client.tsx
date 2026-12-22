@@ -30,6 +30,15 @@ interface RunnerData {
 
 type ThemeKey = 'provence' | 'carbone' | 'ventoux';
 type FormatKey = 'story' | 'post';
+type PreviewMode = 'video' | 'poster';
+
+const DEMO_RACES: RaceEntry[] = [
+  { rn: 'Semi-Marathon du Mont Ventoux', en: '21.1 km', ro: 42, t: '01:54:18', d: '2026-07-05', slug: 'semi-mont-ventoux' },
+  { rn: 'Trail du Ventoux', en: '29 km', ro: 68, t: '03:12:40', d: '2026-03-15', slug: 'trail-du-ventoux' },
+  { rn: 'Traversée des Dentelles', en: '21 km', ro: 31, t: '02:08:11', d: '2026-06-06', slug: 'traversee-des-dentelles' },
+  { rn: 'Foulée des Chasselas', en: '11.5 km', ro: 19, t: '00:46:22', d: '2026-03-08', slug: 'foulee-des-chasselas' },
+  { rn: 'Eco Trail de Noël', en: '12 km', ro: 27, t: '01:02:05', d: '2026-12-13', slug: 'eco-trail-de-noel' },
+];
 
 function parseDistanceKm(eventName: string): number {
   if (!eventName) return 10;
@@ -79,10 +88,12 @@ export default function Bilan2026Client() {
   const [showDropdown, setShowDropdown] = useState(false);
   const [theme, setTheme] = useState<ThemeKey>('provence');
   const [format, setFormat] = useState<FormatKey>('story');
+  const [previewMode, setPreviewMode] = useState<PreviewMode>('video');
   const [isExporting, setIsExporting] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [showWrapped, setShowWrapped] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     fetch('/data/wall-of-fame.json?v=20261221')
@@ -96,8 +107,6 @@ export default function Bilan2026Client() {
             setSelected(found);
             setQuery(found.n);
           }
-        } else if (data.length > 0) {
-          setSelected(data[0]);
         }
         setLoading(false);
       })
@@ -238,6 +247,7 @@ export default function Bilan2026Client() {
           <div className={styles.searchInputWrap}>
             <Search size={19} color="#c84b28" />
             <input
+              ref={searchInputRef}
               type="text"
               className={styles.searchInput}
               placeholder={loading ? 'Chargement des classements 2026...' : 'Tape ton nom ou prénom...'}
@@ -284,136 +294,187 @@ export default function Bilan2026Client() {
             </div>
           )}
 
-          {runners.length >= 3 && (
-            <div className={styles.examplesRow}>
-              <span>Exemples :</span>
-              {runners.slice(0, 3).map((ex) => (
-                <button
-                  key={ex.s}
-                  type="button"
-                  className={styles.exampleBtn}
-                  onClick={() => handleSelectRunner(ex)}
-                >
-                  {ex.n}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
         {/* WORKSPACE */}
-        {selected && stats && (
-          <div className={styles.workspace}>
-            {/* CONTROLS */}
-            <aside className={styles.controlsPanel}>
+        <div className={styles.workspace}>
+          {/* CONTROLS */}
+          <aside className={styles.controlsPanel}>
+            <div className={styles.controlGroup}>
+              <span className={styles.controlLabel}>APERÇU</span>
+              <div className={styles.formatGrid}>
+                <button
+                  type="button"
+                  className={`${styles.formatBtn} ${previewMode === 'video' ? styles.formatBtnActive : ''}`}
+                  onClick={() => setPreviewMode('video')}
+                >
+                  Vidéo Wrapped
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.formatBtn} ${previewMode === 'poster' ? styles.formatBtnActive : ''}`}
+                  onClick={() => setPreviewMode('poster')}
+                >
+                  Affiche PNG
+                </button>
+              </div>
+            </div>
+
+            {selected && stats ? (
+              <>
+                <div className={styles.controlGroup}>
+                  <button
+                    type="button"
+                    className={styles.actionBtnWrapped}
+                    onClick={() => setShowWrapped(true)}
+                  >
+                    <Play size={16} fill="currentColor" />
+                    <span>VOIR EN PLEIN ÉCRAN</span>
+                  </button>
+                </div>
+
+                {previewMode === 'poster' && (
+                  <>
+                    <div className={styles.controlGroup}>
+                      <span className={styles.controlLabel}>ÉDITION</span>
+                      <div className={styles.themeGrid}>
+                        <button
+                          type="button"
+                          className={`${styles.themeBtn} ${theme === 'provence' ? styles.themeBtnActive : ''}`}
+                          onClick={() => setTheme('provence')}
+                        >
+                          <span
+                            className={styles.swatch}
+                            style={{ background: 'linear-gradient(135deg, #f3ede1 55%, #c84b28 100%)' }}
+                          />
+                          <span>Provence</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`${styles.themeBtn} ${theme === 'carbone' ? styles.themeBtnActive : ''}`}
+                          onClick={() => setTheme('carbone')}
+                        >
+                          <span
+                            className={styles.swatch}
+                            style={{ background: 'linear-gradient(135deg, #111112 55%, #fc4c02 100%)' }}
+                          />
+                          <span>Carbone</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`${styles.themeBtn} ${theme === 'ventoux' ? styles.themeBtnActive : ''}`}
+                          onClick={() => setTheme('ventoux')}
+                        >
+                          <span
+                            className={styles.swatch}
+                            style={{ background: 'linear-gradient(135deg, #ffcd05 60%, #111111 100%)' }}
+                          />
+                          <span>Ventoux</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className={styles.controlGroup}>
+                      <span className={styles.controlLabel}>FORMAT</span>
+                      <div className={styles.formatGrid}>
+                        <button
+                          type="button"
+                          className={`${styles.formatBtn} ${format === 'story' ? styles.formatBtnActive : ''}`}
+                          onClick={() => setFormat('story')}
+                        >
+                          Story (9:16)
+                        </button>
+                        <button
+                          type="button"
+                          className={`${styles.formatBtn} ${format === 'post' ? styles.formatBtnActive : ''}`}
+                          onClick={() => setFormat('post')}
+                        >
+                          Post (4:5)
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                <div className={styles.controlGroup}>
+                  <span className={styles.controlLabel}>PARTAGE</span>
+                  {previewMode === 'poster' && (
+                    <>
+                      <button
+                        type="button"
+                        className={styles.actionBtnPrimary}
+                        onClick={handleShare}
+                        disabled={isExporting}
+                      >
+                        <Share2 size={16} />
+                        <span>{isExporting ? 'GÉNÉRATION...' : 'PARTAGER EN STORY'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.actionBtnSecondary}
+                        onClick={handleDownload}
+                        disabled={isExporting}
+                      >
+                        <Download size={15} />
+                        <span>Télécharger PNG HD</span>
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    className={styles.actionBtnSecondary}
+                    onClick={handleCopyLink}
+                  >
+                    {copiedLink ? <Check size={15} color="#16a34a" /> : <Link2 size={15} />}
+                    <span>{copiedLink ? 'Lien copié !' : 'Copier le lien'}</span>
+                  </button>
+                  <Link href={`/coureur/?c=${selected.s}`} className={styles.actionBtnSecondary}>
+                    <User size={15} />
+                    <span>Fiche coureur complète</span>
+                  </Link>
+                </div>
+              </>
+            ) : (
               <div className={styles.controlGroup}>
-                <span className={styles.controlLabel}>WRAPPED VIDÉO</span>
+                <span className={styles.controlLabel}>COMMENT ÇA MARCHE</span>
+                <p style={{ fontSize: '0.86rem', lineHeight: 1.55, color: '#5c5852', margin: 0 }}>
+                  Tape ton <strong>nom ou prénom</strong> dans la barre de recherche ci-dessus pour générer instantanément ton Wrapped vidéo 2026 et ton affiche personnalisée.
+                </p>
                 <button
                   type="button"
                   className={styles.actionBtnWrapped}
-                  onClick={() => setShowWrapped(true)}
+                  onClick={() => searchInputRef.current?.focus()}
                 >
-                  <Play size={16} fill="currentColor" />
-                  <span>LANCER MON WRAPPED</span>
+                  <Search size={15} />
+                  <span>RECHERCHER MON NOM</span>
                 </button>
               </div>
+            )}
+          </aside>
 
-              <div className={styles.controlGroup}>
-                <span className={styles.controlLabel}>ÉDITION</span>
-                <div className={styles.themeGrid}>
-                  <button
-                    type="button"
-                    className={`${styles.themeBtn} ${theme === 'provence' ? styles.themeBtnActive : ''}`}
-                    onClick={() => setTheme('provence')}
-                  >
-                    <span
-                      className={styles.swatch}
-                      style={{ background: 'linear-gradient(135deg, #f3ede1 55%, #c84b28 100%)' }}
-                    />
-                    <span>Provence</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`${styles.themeBtn} ${theme === 'carbone' ? styles.themeBtnActive : ''}`}
-                    onClick={() => setTheme('carbone')}
-                  >
-                    <span
-                      className={styles.swatch}
-                      style={{ background: 'linear-gradient(135deg, #111112 55%, #fc4c02 100%)' }}
-                    />
-                    <span>Carbone</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`${styles.themeBtn} ${theme === 'ventoux' ? styles.themeBtnActive : ''}`}
-                    onClick={() => setTheme('ventoux')}
-                  >
-                    <span
-                      className={styles.swatch}
-                      style={{ background: 'linear-gradient(135deg, #ffcd05 60%, #111111 100%)' }}
-                    />
-                    <span>Ventoux</span>
-                  </button>
-                </div>
-              </div>
-
-              <div className={styles.controlGroup}>
-                <span className={styles.controlLabel}>FORMAT</span>
-                <div className={styles.formatGrid}>
-                  <button
-                    type="button"
-                    className={`${styles.formatBtn} ${format === 'story' ? styles.formatBtnActive : ''}`}
-                    onClick={() => setFormat('story')}
-                  >
-                    Story (9:16)
-                  </button>
-                  <button
-                    type="button"
-                    className={`${styles.formatBtn} ${format === 'post' ? styles.formatBtnActive : ''}`}
-                    onClick={() => setFormat('post')}
-                  >
-                    Post (4:5)
-                  </button>
-                </div>
-              </div>
-
-              <div className={styles.controlGroup}>
-                <span className={styles.controlLabel}>PARTAGE</span>
-                <button
-                  type="button"
-                  className={styles.actionBtnPrimary}
-                  onClick={handleShare}
-                  disabled={isExporting}
-                >
-                  <Share2 size={16} />
-                  <span>{isExporting ? 'GÉNÉRATION...' : 'PARTAGER EN STORY'}</span>
-                </button>
-                <button
-                  type="button"
-                  className={styles.actionBtnSecondary}
-                  onClick={handleDownload}
-                  disabled={isExporting}
-                >
-                  <Download size={15} />
-                  <span>Télécharger PNG HD</span>
-                </button>
-                <button
-                  type="button"
-                  className={styles.actionBtnSecondary}
-                  onClick={handleCopyLink}
-                >
-                  {copiedLink ? <Check size={15} color="#16a34a" /> : <Link2 size={15} />}
-                  <span>{copiedLink ? 'Lien copié !' : 'Copier le lien'}</span>
-                </button>
-                <Link href={`/coureur/?c=${selected.s}`} className={styles.actionBtnSecondary}>
-                  <User size={15} />
-                  <span>Fiche coureur complète</span>
-                </Link>
-              </div>
-            </aside>
-
-            {/* EDITORIAL POSTER PREVIEW */}
-            <div className={styles.previewColumn}>
+          {/* LIVE PREVIEW COLUMN */}
+          <div className={styles.previewColumn}>
+            {previewMode === 'video' ? (
+              <WrappedStoryPlayer
+                inline
+                isDemo={!selected}
+                onExpand={selected ? () => setShowWrapped(true) : undefined}
+                onFocusSearch={() => searchInputRef.current?.focus()}
+                onDownloadPng={selected ? () => setPreviewMode('poster') : undefined}
+                runnerName={selected ? selected.n : 'TON PRÉNOM'}
+                runnerSlug={selected ? selected.s : 'demo'}
+                club={selected ? selected.club : 'Vaucluse, Provence'}
+                totalRaces={selected ? selected.count : 8}
+                totalKm={stats ? stats.totalKm : 142}
+                totalDuration={stats ? stats.totalDuration : '12h38'}
+                bestRank={stats ? stats.bestRank : '#19'}
+                rank84={stats ? stats.rank84 : 124}
+                pct={stats ? stats.pct : 5}
+                podiums={stats ? stats.podiums : 1}
+                totalRunnersCount={runners.length || 27918}
+                topRaces={selected ? selected.r.slice(0, 5) : DEMO_RACES}
+              />
+            ) : (
               <div
                 ref={cardRef}
                 className={`${styles.posterCard} ${themeClass} ${
@@ -443,33 +504,33 @@ export default function Bilan2026Client() {
 
                     <div className={styles.identityBlock}>
                       <div className={styles.seasonTag}>
-                        RANG #{stats.rank84} DU VAUCLUSE · TOP {stats.pct}%
+                        RANG #{stats ? stats.rank84 : 124} DU VAUCLUSE · TOP {stats ? stats.pct : 5}%
                       </div>
-                      <h2 className={styles.runnerName}>{selected.n}</h2>
+                      <h2 className={styles.runnerName}>{selected ? selected.n : 'TON PRÉNOM'}</h2>
                       <div className={styles.runnerMeta}>
-                        {selected.club || 'VAUCLUSE, PROVENCE'}
+                        {(selected && selected.club) || 'VAUCLUSE, PROVENCE'}
                       </div>
                     </div>
 
                     <div className={styles.heroMetric}>
                       <div>
-                        <div className={styles.heroBig}>{stats.totalKm}</div>
+                        <div className={styles.heroBig}>{stats ? stats.totalKm : 142}</div>
                         <div className={styles.heroBigUnit}>KILOMÈTRES EN COURSE</div>
                       </div>
 
                       <div className={styles.secondaryMetrics}>
                         <div>
-                          <div className={styles.secMetricVal}>{selected.count}</div>
+                          <div className={styles.secMetricVal}>{selected ? selected.count : 8}</div>
                           <div className={styles.secMetricLbl}>
-                            {selected.count > 1 ? 'COURSES' : 'COURSE'}
+                            {(selected ? selected.count : 8) > 1 ? 'COURSES' : 'COURSE'}
                           </div>
                         </div>
                         <div>
-                          <div className={styles.secMetricVal}>{stats.totalDuration}</div>
+                          <div className={styles.secMetricVal}>{stats ? stats.totalDuration : '12h38'}</div>
                           <div className={styles.secMetricLbl}>TEMPS CUMULÉ</div>
                         </div>
                         <div>
-                          <div className={styles.secMetricVal}>{stats.bestRank}</div>
+                          <div className={styles.secMetricVal}>{stats ? stats.bestRank : '#19'}</div>
                           <div className={styles.secMetricLbl}>MEILLEUR RANG</div>
                         </div>
                       </div>
@@ -478,9 +539,13 @@ export default function Bilan2026Client() {
                     <div className={styles.raceListBlock}>
                       <div className={styles.raceListHeader}>
                         <span>PALMARÈS 2026</span>
-                        <span>{stats.podiums > 0 ? `${stats.podiums} PODIUM${stats.podiums > 1 ? 'S' : ''}` : 'CHRONOS OFFICIELS'}</span>
+                        <span>
+                          {stats && stats.podiums > 0
+                            ? `${stats.podiums} PODIUM${stats.podiums > 1 ? 'S' : ''}`
+                            : 'CHRONOS OFFICIELS'}
+                        </span>
                       </div>
-                      {stats.topRaces.map((r, i) => (
+                      {(stats ? stats.topRaces : DEMO_RACES.slice(0, format === 'story' ? 5 : 3)).map((r, i) => (
                         <div key={`${r.slug}-${i}`} className={styles.raceLine}>
                           <div className={styles.raceLineLeft}>
                             <span className={styles.raceLineName}>{r.rn}</span>
@@ -500,9 +565,9 @@ export default function Bilan2026Client() {
                   </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
 
       {selected && stats && (
