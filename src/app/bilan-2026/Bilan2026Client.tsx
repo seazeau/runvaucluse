@@ -71,6 +71,27 @@ function formatTotalDuration(totalSec: number): string {
   return `${h}h${String(m).padStart(2, '0')}`;
 }
 
+function sortHighlightRaces(races: RaceEntry[]): RaceEntry[] {
+  return [...races].sort((a, b) => {
+    const distA = parseDistanceKm(a.en);
+    const distB = parseDistanceKm(b.en);
+    const isLongA = distA >= 20;
+    const isLongB = distB >= 20;
+
+    // 1. Plus longues distances d'abord si >= 20 km
+    if (isLongA && !isLongB) return -1;
+    if (!isLongA && isLongB) return 1;
+    if (isLongA && isLongB && distA !== distB) return distB - distA;
+
+    // 2. Puis meilleur classement scratch
+    const rankA = typeof a.ro === 'number' ? a.ro : parseInt(String(a.ro), 10);
+    const rankB = typeof b.ro === 'number' ? b.ro : parseInt(String(b.ro), 10);
+    const validA = !Number.isNaN(rankA) && rankA > 0 ? rankA : 999999;
+    const validB = !Number.isNaN(rankB) && rankB > 0 ? rankB : 999999;
+    return validA - validB;
+  });
+}
+
 function normalizeSearch(str: string): string {
   return str
     .toLowerCase()
@@ -149,8 +170,9 @@ export default function Bilan2026Client() {
     const rank84 = rankIndex >= 0 ? rankIndex + 1 : 1;
     const pct = runners.length > 0 ? Math.max(1, Math.ceil((rank84 / runners.length) * 100)) : 1;
 
+    const sortedHighlights = sortHighlightRaces(selected.r);
     const maxRacesToShow = format === 'story' ? 5 : 3;
-    const topRaces = selected.r.slice(0, maxRacesToShow);
+    const topRaces = sortedHighlights.slice(0, maxRacesToShow);
 
     return {
       totalKm: Math.round(totalKm),
@@ -160,6 +182,7 @@ export default function Bilan2026Client() {
       rank84,
       pct,
       topRaces,
+      highlightRaces: sortedHighlights.slice(0, 5),
     };
   }, [selected, runners, format]);
 
@@ -472,7 +495,7 @@ export default function Bilan2026Client() {
                 pct={stats ? stats.pct : 5}
                 podiums={stats ? stats.podiums : 1}
                 totalRunnersCount={runners.length || 27918}
-                topRaces={selected ? selected.r.slice(0, 5) : DEMO_RACES}
+                topRaces={stats ? stats.highlightRaces : DEMO_RACES}
               />
             ) : (
               <div
@@ -586,7 +609,7 @@ export default function Bilan2026Client() {
           pct={stats.pct}
           podiums={stats.podiums}
           totalRunnersCount={runners.length}
-          topRaces={selected.r.slice(0, 5)}
+          topRaces={stats.highlightRaces}
         />
       )}
     </main>
