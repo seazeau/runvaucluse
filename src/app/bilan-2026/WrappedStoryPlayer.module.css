@@ -329,6 +329,16 @@
   background: #ffcd05;
 }
 
+.videoBtnReady {
+  background: #ffcd05;
+  color: #111111;
+  box-shadow: 0 10px 28px rgba(255, 205, 5, 0.45);
+}
+
+.videoBtnReady:hover:not(:disabled) {
+  background: #ffffff;
+}
+
 .videoBtn:disabled {
   opacity: 0.75;
   cursor: wait;

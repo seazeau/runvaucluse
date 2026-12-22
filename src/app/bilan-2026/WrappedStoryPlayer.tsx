@@ -70,6 +70,11 @@ export default function WrappedStoryPlayer({
   const [isRecording, setIsRecording] = useState(false);
   const [recordPct, setRecordPct] = useState(0);
   const [shareHint, setShareHint] = useState<string | null>(null);
+  const [readyVideo, setReadyVideo] = useState<{
+    blob: Blob;
+    fileName: string;
+    mimeType: string;
+  } | null>(null);
 
   const active = inline || isOpen;
 
@@ -81,6 +86,12 @@ export default function WrappedStoryPlayer({
       setProgress(0);
     }
   }, [active, runnerSlug]);
+
+  // Invalidate cached video when runner changes
+  useEffect(() => {
+    setReadyVideo(null);
+    setShareHint(null);
+  }, [runnerSlug]);
 
   // Auto-advance timer like Spotify Wrapped / Instagram Stories
   useEffect(() => {
@@ -151,8 +162,52 @@ export default function WrappedStoryPlayer({
     setPaused(false);
   };
 
-  // Client-side Canvas + MediaRecorder video export & direct Instagram Story share
-  const exportVideo = useCallback(async (mode: 'share' | 'download' = 'share') => {
+  const triggerDownloadBlob = (blob: Blob, fileName: string, showHint = false) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    if (showHint) {
+      setShareHint('VIDÉO PRÊTE POUR INSTA ✓');
+      setTimeout(() => setShareHint(null), 3500);
+    }
+  };
+
+  // Instant native share (called synchronously on tap so iOS Safari / Android always allow it)
+  const shareReadyVideo = useCallback(async () => {
+    if (!readyVideo) return;
+    const { blob, fileName, mimeType } = readyVideo;
+    if (typeof navigator !== 'undefined' && navigator.share && navigator.canShare) {
+      try {
+        const file = new File([blob], fileName, { type: mimeType.split(';')[0] });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `Mon Wrapped 2026 RunVaucluse — ${runnerName}`,
+            text: `${totalRaces} courses et ${totalKm} km dans le Vaucluse en 2026 ! @runvaucluse.fr #RunVaucluse`,
+          });
+          return;
+        }
+      } catch (shareErr) {
+        if (shareErr instanceof Error && shareErr.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+    triggerDownloadBlob(blob, fileName, true);
+  }, [readyVideo, runnerName, totalRaces, totalKm]);
+
+  // Step 1: Generate video client-side (Canvas + MediaRecorder + rAF)
+  const generateVideo = useCallback(async (autoDownload = false) => {
+    if (readyVideo) {
+      if (autoDownload) {
+        triggerDownloadBlob(readyVideo.blob, readyVideo.fileName);
+      }
+      return;
+    }
+
     if (typeof window === 'undefined' || typeof MediaRecorder === 'undefined') {
       onDownloadPng?.();
       return;
@@ -447,35 +502,21 @@ export default function WrappedStoryPlayer({
       const blob = await donePromise;
       const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
       const fileName = `runvaucluse-wrapped-2026-${runnerSlug}.${ext}`;
+      const videoObj = { blob, fileName, mimeType };
+      setReadyVideo(videoObj);
 
-      if (mode === 'share' && navigator.share && navigator.canShare) {
-        try {
-          const file = new File([blob], fileName, { type: mimeType.split(';')[0] });
-          if (navigator.canShare({ files: [file] })) {
-            await navigator.share({
-              files: [file],
-              title: `Mon Wrapped 2026 RunVaucluse — ${runnerName}`,
-              text: `${totalRaces} courses et ${totalKm} km dans le Vaucluse en 2026 ! @runvaucluse.fr #RunVaucluse`,
-            });
-            return;
-          }
-        } catch (shareErr) {
-          // If user dismissed share sheet, do not force a download
-          if (shareErr instanceof Error && shareErr.name === 'AbortError') {
-            return;
-          }
+      if (autoDownload) {
+        triggerDownloadBlob(blob, fileName);
+      } else {
+        // On desktop without Web Share file support, download immediately
+        const canNativeShare =
+          typeof navigator !== 'undefined' &&
+          Boolean(navigator.share) &&
+          Boolean(navigator.canShare) &&
+          navigator.canShare({ files: [new File([blob], fileName, { type: mimeType.split(';')[0] })] });
+        if (!canNativeShare) {
+          triggerDownloadBlob(blob, fileName, true);
         }
-      }
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-      if (mode === 'share') {
-        setShareHint('VIDÉO PRÊTE POUR INSTA ✓');
-        setTimeout(() => setShareHint(null), 3500);
       }
     } catch (err) {
       console.error('Video export failed:', err);
@@ -485,6 +526,7 @@ export default function WrappedStoryPlayer({
       setRecordPct(0);
     }
   }, [
+    readyVideo,
     runnerName,
     runnerSlug,
     club,
@@ -756,8 +798,8 @@ export default function WrappedStoryPlayer({
             <>
               <button
                 type="button"
-                className={styles.videoBtn}
-                onClick={() => exportVideo('share')}
+                className={`${styles.videoBtn} ${readyVideo ? styles.videoBtnReady : ''}`}
+                onClick={() => (readyVideo ? shareReadyVideo() : generateVideo(false))}
                 disabled={isRecording}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -767,14 +809,18 @@ export default function WrappedStoryPlayer({
                 </svg>
                 <span>
                   {isRecording
-                    ? `PRÉPARATION STORY ${recordPct}%...`
-                    : shareHint || 'PARTAGER EN STORY INSTA'}
+                    ? `PRÉPARATION ${recordPct}%...`
+                    : shareHint
+                    ? shareHint
+                    : readyVideo
+                    ? 'PARTAGER EN STORY INSTA ⚡'
+                    : 'PRÉPARER MA STORY INSTA'}
                 </span>
               </button>
               <button
                 type="button"
                 className={styles.replayBtn}
-                onClick={() => exportVideo('download')}
+                onClick={() => generateVideo(true)}
                 disabled={isRecording}
                 title="Télécharger la vidéo"
                 aria-label="Télécharger la vidéo"
