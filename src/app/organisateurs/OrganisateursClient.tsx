@@ -71,7 +71,7 @@ export default function OrganisateursClient() {
       'pack-gratuit': 'Pack 1 : Référencement Gratuit (0 €)',
       'pack-visibilite': 'Pack 2 : Boost Inscriptions & Course Vedette (149 €)',
       'pack-site': 'Pack 3 : Création de Site Internet Dédié (490 € + 190 €/an)',
-      'partenaire-local': 'Partenaire Officiel Calendrier 84 (dès 250 €/mois)',
+      'partenaire-local': 'Partenaire Officiel Calendrier 84 (dès 79 €/mois)',
       'bilan-ga4': 'Demande de bilan GA4 gratuit de ma course',
     };
 
@@ -483,7 +483,7 @@ export default function OrganisateursClient() {
               MAGASINS RUNNING • KINÉS / PODOLOGUES • COACHS • MARQUES LOCALES
             </div>
             <h3 className={styles.sponsorTitle}>
-              DEVENEZ PARTENAIRE OFFICIEL DU CALENDRIER 84 (DÈS 250 € / MOIS)
+              DEVENEZ PARTENAIRE OFFICIEL DU CALENDRIER 84 (DÈS 79 € / MOIS)
             </h3>
             <p className={styles.sponsorDesc}>
               Touchez directement <strong>10 850+ coureurs vauclusiens chaque mois</strong> sur nos
@@ -572,7 +572,7 @@ export default function OrganisateursClient() {
                     🌟 Création de Site Officiel Dédié (490 € puis 190 €/an)
                   </option>
                   <option value="partenaire-local">
-                    🏪 Partenaire / Sponsor Local Calendrier 84 (dès 250 €/mois)
+                    🏪 Partenaire / Sponsor Local Calendrier 84 (dès 79 €/mois)
                   </option>
                   <option value="bilan-ga4">
                     📊 Recevoir gratuitement les stats GA4 de ma course
