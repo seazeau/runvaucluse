@@ -141,7 +141,7 @@
 .slide {
   position: absolute;
   inset: 0;
-  padding: 78px 28px 96px;
+  padding: 76px 24px 86px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -186,23 +186,26 @@
 
 .bigDisplay {
   font-family: var(--font-display, 'Inter', sans-serif);
-  font-size: 46px;
+  font-size: clamp(28px, 7.5vw, 38px);
   font-weight: 900;
   font-style: italic;
-  line-height: 0.92;
+  line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
   margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .giantNum {
   font-family: var(--font-display, 'Inter', sans-serif);
-  font-size: 108px;
+  font-size: clamp(58px, 16vw, 84px);
   font-weight: 900;
   font-style: italic;
-  line-height: 0.84;
-  letter-spacing: -0.05em;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
   margin: 6px 0 10px;
+  white-space: nowrap;
 }
 
 .subText {
@@ -225,9 +228,11 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: 12px 0;
+  gap: 8px;
+  padding: 9px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--font-mono, monospace);
+  font-size: 11px;
 }
 
 .statLineDark {
@@ -236,31 +241,41 @@
 
 .statLineVal {
   font-family: var(--font-display, 'Inter', sans-serif);
-  font-size: 26px;
+  font-size: 21px;
   font-weight: 900;
   font-style: italic;
+  white-space: nowrap;
 }
 
 .raceStaggerList {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 7px;
+  margin-top: 12px;
 }
 
 .raceStaggerItem {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 10px;
+  gap: 8px;
+  padding-bottom: 7px;
   border-bottom: 1px solid rgba(20, 19, 17, 0.16);
+  min-width: 0;
+}
+
+.raceStaggerItem > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .raceStaggerName {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .raceStaggerMeta {

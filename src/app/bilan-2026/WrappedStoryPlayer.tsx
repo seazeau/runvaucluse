@@ -197,18 +197,46 @@ export default function WrappedStoryPlayer({
         recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
       });
 
-      recorder.start();
+      recorder.start(100);
 
       const secPerSlide = 2.6;
       const totalSec = SLIDE_COUNT * secPerSlide;
-      const fps = 30;
-      const totalFrames = Math.round(totalSec * fps);
 
-      const drawFrame = (frameIdx: number) => {
-        const tGlobal = frameIdx / fps;
-        const sIdx = Math.min(SLIDE_COUNT - 1, Math.floor(tGlobal / secPerSlide));
-        const localT = (tGlobal - sIdx * secPerSlide) / secPerSlide;
-        const ease = easeOutCubic(Math.min(1, localT / 0.35));
+      const drawFittedText = (
+        text: string,
+        x: number,
+        y: number,
+        maxW: number,
+        weightStyle: string,
+        maxSize: number,
+        minSize: number,
+        family = 'sans-serif',
+        alignRight = false
+      ) => {
+        let size = maxSize;
+        ctx.font = `${weightStyle} ${size}px ${family}`;
+        while (size > minSize && ctx.measureText(text).width > maxW) {
+          size -= 2;
+          ctx.font = `${weightStyle} ${size}px ${family}`;
+        }
+        const drawX = alignRight ? x - ctx.measureText(text).width : x;
+        ctx.fillText(text, drawX, y);
+      };
+
+      const truncateToWidth = (text: string, maxW: number): string => {
+        if (ctx.measureText(text).width <= maxW) return text;
+        let t = text;
+        while (t.length > 3 && ctx.measureText(`${t}…`).width > maxW) {
+          t = t.slice(0, -1);
+        }
+        return `${t}…`;
+      };
+
+      const drawFrame = (tGlobal: number) => {
+        const clampedT = Math.min(totalSec - 0.001, Math.max(0, tGlobal));
+        const sIdx = Math.min(SLIDE_COUNT - 1, Math.floor(clampedT / secPerSlide));
+        const localT = (clampedT - sIdx * secPerSlide) / secPerSlide;
+        const ease = easeOutCubic(Math.min(1, localT / 0.32));
 
         ctx.clearRect(0, 0, W, H);
 
@@ -239,121 +267,128 @@ export default function WrappedStoryPlayer({
         const muted = isLight ? 'rgba(20,19,17,0.62)' : 'rgba(246,243,236,0.68)';
 
         // Top progress bars
-        const pad = 48;
+        const pad = 52;
+        const maxW = W - pad * 2;
         const gap = 10;
-        const barW = (W - pad * 2 - gap * (SLIDE_COUNT - 1)) / SLIDE_COUNT;
+        const barW = (maxW - gap * (SLIDE_COUNT - 1)) / SLIDE_COUNT;
         for (let i = 0; i < SLIDE_COUNT; i++) {
           ctx.fillStyle = isLight ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.22)';
-          ctx.fillRect(pad + i * (barW + gap), 32, barW, 5);
+          ctx.fillRect(pad + i * (barW + gap), 34, barW, 5);
           const fillRatio = i < sIdx ? 1 : i === sIdx ? localT : 0;
           ctx.fillStyle = isLight ? '#141311' : '#ffffff';
-          ctx.fillRect(pad + i * (barW + gap), 32, barW * fillRatio, 5);
+          ctx.fillRect(pad + i * (barW + gap), 34, barW * fillRatio, 5);
         }
 
         // Masthead
         ctx.fillStyle = muted;
-        ctx.font = '700 20px monospace';
-        ctx.fillText('RUNVAUCLUSE.FR  //  SAISON 2026', pad, 92);
+        ctx.font = '700 19px monospace';
+        ctx.fillText('RUNVAUCLUSE.FR  //  SAISON 2026', pad, 94);
 
-        const yShift = (1 - ease) * 44;
+        const yShift = (1 - ease) * 38;
         ctx.globalAlpha = ease;
 
         if (sIdx === 0) {
-          ctx.fillStyle = 'rgba(255,250,242,0.78)';
-          ctx.font = '700 22px monospace';
+          ctx.fillStyle = 'rgba(255,250,242,0.8)';
+          ctx.font = '700 21px monospace';
           ctx.fillText('TON BILAN RUNNING DANS LE 84', pad, 430 + yShift);
 
           ctx.fillStyle = '#fffaf2';
-          ctx.font = 'italic 900 74px sans-serif';
-          const words = runnerName.toUpperCase().split(' ');
-          let lineY = 520 + yShift;
+          const words = runnerName.toUpperCase().split(/\s+/).filter(Boolean);
+          let lineY = 515 + yShift;
           for (const w of words.slice(0, 3)) {
-            ctx.fillText(w, pad, lineY);
+            drawFittedText(w, pad, lineY, maxW, 'italic 900', 72, 38);
             lineY += 80;
           }
 
           ctx.fillStyle = 'rgba(255,250,242,0.82)';
-          ctx.font = '600 28px sans-serif';
-          ctx.fillText(club || 'Vaucluse, Provence', pad, lineY + 34);
+          drawFittedText(club || 'Vaucluse, Provence', pad, lineY + 32, maxW, '600', 26, 18);
         } else if (sIdx === 1) {
           const animKm = Math.round(totalKm * easeOutCubic(Math.min(1, localT / 0.55)));
           ctx.fillStyle = '#fc4c02';
-          ctx.font = '700 22px monospace';
-          ctx.fillText('EN COMPÉTITION CETTE ANNÉE', pad, 390 + yShift);
+          ctx.font = '700 21px monospace';
+          ctx.fillText('EN COMPÉTITION CETTE ANNÉE', pad, 395 + yShift);
 
           ctx.fillStyle = '#f6f3ec';
-          ctx.font = 'italic 900 175px sans-serif';
-          ctx.fillText(`${animKm}`, pad, 565 + yShift);
+          drawFittedText(`${animKm}`, pad, 560 + yShift, maxW, 'italic 900', 168, 92);
 
           ctx.fillStyle = '#fc4c02';
-          ctx.font = '700 32px monospace';
-          ctx.fillText('KILOMÈTRES PARCOURUS', pad, 625 + yShift);
+          drawFittedText('KILOMÈTRES PARCOURUS', pad, 622 + yShift, maxW, '700', 30, 20, 'monospace');
 
-          ctx.fillStyle = 'rgba(246,243,236,0.78)';
-          ctx.font = '600 30px sans-serif';
-          ctx.fillText(
+          ctx.fillStyle = 'rgba(246,243,236,0.82)';
+          drawFittedText(
             `${totalRaces} ${totalRaces > 1 ? 'courses officielles' : 'course officielle'} · ${totalDuration} d'effort`,
             pad,
-            720 + yShift
+            715 + yShift,
+            maxW,
+            '600',
+            28,
+            18
           );
         } else if (sIdx === 2) {
-          ctx.fillStyle = 'rgba(17,17,17,0.7)';
-          ctx.font = '700 22px monospace';
-          ctx.fillText(`SUR ${totalRunnersCount.toLocaleString('fr-FR')} COUREURS DU VAUCLUSE`, pad, 390 + yShift);
+          ctx.fillStyle = 'rgba(17,17,17,0.72)';
+          drawFittedText(
+            `SUR ${totalRunnersCount.toLocaleString('fr-FR')} COUREURS DU VAUCLUSE`,
+            pad,
+            395 + yShift,
+            maxW,
+            '700',
+            21,
+            15,
+            'monospace'
+          );
 
           ctx.fillStyle = '#111111';
-          ctx.font = 'italic 900 165px sans-serif';
-          ctx.fillText(`TOP ${pct}%`, pad, 565 + yShift);
+          drawFittedText(`TOP ${pct}%`, pad, 560 + yShift, maxW, 'italic 900', 150, 82);
 
-          ctx.font = 'italic 900 44px sans-serif';
-          ctx.fillText(`RANG #${rank84} DU 84`, pad, 650 + yShift);
+          drawFittedText(`RANG #${rank84} DU 84`, pad, 645 + yShift, maxW, 'italic 900', 42, 26);
 
-          ctx.font = '700 28px monospace';
-          ctx.fillText(`MEILLEUR SCRATCH : ${bestRank}`, pad, 730 + yShift);
+          drawFittedText(`MEILLEUR SCRATCH : ${bestRank}`, pad, 725 + yShift, maxW, '700', 26, 18, 'monospace');
         } else if (sIdx === 3) {
           ctx.fillStyle = '#c84b28';
-          ctx.font = '700 22px monospace';
-          ctx.fillText('TES COURSES MARQUANTES 2026', pad, 270 + yShift);
+          ctx.font = '700 21px monospace';
+          ctx.fillText('TES COURSES MARQUANTES 2026', pad, 250 + yShift);
 
           ctx.fillStyle = '#141311';
-          ctx.font = 'italic 900 54px sans-serif';
-          ctx.fillText('PALMARÈS 84', pad, 340 + yShift);
+          ctx.font = 'italic 900 52px sans-serif';
+          ctx.fillText('PALMARÈS 84', pad, 318 + yShift);
 
           topRaces.slice(0, 5).forEach((r, idx) => {
-            const itemT = easeOutCubic(Math.min(1, Math.max(0, (localT - idx * 0.09) / 0.3)));
+            const itemT = easeOutCubic(Math.min(1, Math.max(0, (localT - idx * 0.08) / 0.28)));
             ctx.globalAlpha = itemT;
-            const y = 445 + idx * 125;
+            const y = 415 + idx * 128;
+
+            ctx.fillStyle = '#c84b28';
+            ctx.font = '800 23px monospace';
+            const timeClean = r.t.split('.')[0];
+            const timeW = ctx.measureText(timeClean).width;
+            ctx.fillText(timeClean, W - pad - timeW, y);
+
             ctx.fillStyle = '#141311';
-            ctx.font = '800 28px sans-serif';
-            const title = r.rn.length > 28 ? `${r.rn.slice(0, 27)}…` : r.rn;
+            ctx.font = '800 26px sans-serif';
+            const title = truncateToWidth(r.rn, maxW - timeW - 24);
             ctx.fillText(title, pad, y);
 
             ctx.fillStyle = '#6f6a60';
-            ctx.font = '600 20px monospace';
-            ctx.fillText(`${r.en}  ·  #${r.ro} scratch`, pad, y + 32);
-
-            ctx.fillStyle = '#c84b28';
-            ctx.font = '800 24px monospace';
-            const timeClean = r.t.split('.')[0];
-            ctx.fillText(timeClean, W - pad - ctx.measureText(timeClean).width, y);
+            ctx.font = '600 19px monospace';
+            const meta = truncateToWidth(`${r.en}  ·  #${r.ro} scratch`, maxW);
+            ctx.fillText(meta, pad, y + 32);
 
             ctx.fillStyle = 'rgba(20,19,17,0.14)';
-            ctx.fillRect(pad, y + 52, W - pad * 2, 2);
+            ctx.fillRect(pad, y + 54, maxW, 2);
           });
           ctx.globalAlpha = ease;
         } else {
           ctx.fillStyle = '#ff9c75';
-          ctx.font = '700 22px monospace';
-          ctx.fillText('BILAN OFFICIEL 2026', pad, 290 + yShift);
+          ctx.font = '700 21px monospace';
+          ctx.fillText('BILAN OFFICIEL 2026', pad, 280 + yShift);
 
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'italic 900 60px sans-serif';
-          ctx.fillText(runnerName.toUpperCase().slice(0, 20), pad, 370 + yShift);
+          drawFittedText(runnerName.toUpperCase(), pad, 358 + yShift, maxW, 'italic 900', 54, 30);
 
           ctx.fillStyle = 'rgba(255,255,255,0.16)';
-          ctx.fillRect(pad, 415, W - pad * 2, 2);
+          ctx.fillRect(pad, 398, maxW, 2);
 
-          const summary = [
+          const summary: [string, string][] = [
             ['KILOMÈTRES', `${totalKm} KM`],
             ['COURSES 2026', `${totalRaces}`],
             ['TEMPS CUMULÉ', totalDuration],
@@ -361,38 +396,51 @@ export default function WrappedStoryPlayer({
             ['CLASSEMENT 84', `TOP ${pct}% (#${rank84})`],
           ];
           summary.forEach(([lbl, val], i) => {
-            const y = 505 + i * 95;
-            ctx.fillStyle = 'rgba(255,255,255,0.62)';
-            ctx.font = '700 20px monospace';
+            const y = 488 + i * 98;
+            ctx.fillStyle = 'rgba(255,255,255,0.65)';
+            ctx.font = '700 19px monospace';
             ctx.fillText(lbl, pad, y);
 
             ctx.fillStyle = i === 0 ? '#ffcd05' : '#ffffff';
-            ctx.font = 'italic 900 44px sans-serif';
-            const wVal = ctx.measureText(val).width;
-            ctx.fillText(val, W - pad - wVal, y + 4);
+            drawFittedText(val, W - pad, y + 4, maxW * 0.56, 'italic 900', 40, 22, 'sans-serif', true);
 
             ctx.fillStyle = 'rgba(255,255,255,0.12)';
-            ctx.fillRect(pad, y + 32, W - pad * 2, 1.5);
+            ctx.fillRect(pad, y + 32, maxW, 1.5);
           });
         }
 
         // Footer
         ctx.globalAlpha = 1;
         ctx.fillStyle = muted;
-        ctx.font = '700 19px monospace';
+        ctx.font = '700 17px monospace';
         ctx.fillText('@RUNVAUCLUSE.FR', pad, H - 56);
         const cta = 'RUNVAUCLUSE.FR/BILAN-2026';
         ctx.fillStyle = fg;
         ctx.fillText(cta, W - pad - ctx.measureText(cta).width, H - 56);
       };
 
-      for (let f = 0; f < totalFrames; f++) {
-        drawFrame(f);
-        if (f % 6 === 0) {
-          setRecordPct(Math.round((f / totalFrames) * 100));
-        }
-        await new Promise((r) => setTimeout(r, 1000 / fps));
-      }
+      // Drive recording with requestAnimationFrame + real clock for smooth playback
+      await new Promise<void>((resolve) => {
+        const startTs = performance.now();
+        let lastPct = -1;
+        const step = (now: number) => {
+          const elapsedSec = (now - startTs) / 1000;
+          if (elapsedSec >= totalSec) {
+            drawFrame(totalSec - 0.001);
+            setRecordPct(100);
+            resolve();
+            return;
+          }
+          drawFrame(elapsedSec);
+          const pctNow = Math.min(99, Math.round((elapsedSec / totalSec) * 100));
+          if (pctNow !== lastPct) {
+            lastPct = pctNow;
+            setRecordPct(pctNow);
+          }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
 
       recorder.stop();
       const blob = await donePromise;

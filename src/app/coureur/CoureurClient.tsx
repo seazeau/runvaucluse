@@ -77,7 +77,7 @@ export default function CoureurClient() {
   const searchParams = useSearchParams();
   const router = useRouter();
   
-  const queryId = searchParams.get('id');
+  const queryId = searchParams.get('id') || searchParams.get('c');
   const queryName = searchParams.get('nom') || searchParams.get('name') || searchParams.get('search');
 
   const [runners, setRunners] = useState<Runner[]>([]);

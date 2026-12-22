@@ -451,7 +451,7 @@ export default function Bilan2026Client() {
                     {copiedLink ? <Check size={15} color="#16a34a" /> : <Link2 size={15} />}
                     <span>{copiedLink ? 'Lien copié !' : 'Copier le lien'}</span>
                   </button>
-                  <Link href={`/coureur/?c=${selected.s}`} className={styles.actionBtnSecondary}>
+                  <Link href={`/coureur/?id=${selected.s}`} className={styles.actionBtnSecondary}>
                     <User size={15} />
                     <span>Fiche coureur complète</span>
                   </Link>
